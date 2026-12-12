@@ -466,6 +466,7 @@
                 </div>
                 <div class="pt-3 border-t border-black/[0.08] space-y-1.5">
                   <div class="text-[11px] font-semibold uppercase tracking-wide text-[#615d59]">Recomendados para esta etapa:</div>
+                  <button onclick="openProductModal('wm-w16e231')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Andador Sensorial Montessori</button>
                   <button onclick="openProductModal('wm-w10l095')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Teléfono de Madera</button>
                   <button onclick="openProductModal('wm-368-146a')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Pista Laberinto de Pelotas</button>
                 </div>
@@ -484,6 +485,8 @@
                 </div>
                 <div class="pt-3 border-t border-black/[0.08] space-y-1.5">
                   <div class="text-[11px] font-semibold uppercase tracking-wide text-[#615d59]">Recomendados para esta etapa:</div>
+                  <button onclick="openProductModal('wm-w10d862b')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Set de Cocina Montessori</button>
+                  <button onclick="openProductModal('wm-w10d274')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Kit Médico de Juguete Montessori</button>
                   <button onclick="openProductModal('wm-w10b224')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Mercadito de Madera</button>
                   <button onclick="openProductModal('wm-w10c991b')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Cocinita Premium 7 Funciones</button>
                 </div>
@@ -502,6 +505,8 @@
                 </div>
                 <div class="pt-3 border-t border-black/[0.08] space-y-1.5">
                   <div class="text-[11px] font-semibold uppercase tracking-wide text-[#615d59]">Recomendados para esta etapa:</div>
+                  <button onclick="openProductModal('wm-w03d286')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Caja de Herramientas Montessori</button>
+                  <button onclick="openProductModal('wm-w12b275')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Pizarra Infantil con Caballete</button>
                   <button onclick="openProductModal('wm-w12d588')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Mesa Sensorial Montessori</button>
                   <button onclick="openProductModal('wm-w04a694b')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Set de 4 Vehículos de Madera</button>
                 </div>
@@ -1387,19 +1392,19 @@
     // --- ACTIVITIES DATABASE ---
     const activitiesByAge = {
       '3-5': [
-        { category: "Motricidad Fina", context: "rapido", contextLabel: "⚡ 15 min", badgeBg: "#ffb110", badgeText: "#000000", title: "Trasvase de semillas y agua con cucharas", desc: "Usando cuencos de madera, legumbres secas y embudos, practican precisión, paciencia y coordinación ojo-mano.", skill: "Concentración y pulso" },
-        { category: "Entorno Natural", context: "aire", contextLabel: "🌿 Aire libre", badgeBg: "#62aef0", badgeText: "#000000", title: "Búsqueda de tesoros por colores en el jardín", desc: "Con una huevera de cartón pintada por dentro, buscan una hoja amarilla, una piedra gris y una flor pequeña.", skill: "Observación sensorial" },
-        { category: "Vida Práctica", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#f64932", badgeText: "#ffffff", title: "Amasar bolitas de pan o galletas de avena", desc: "Sentir la textura de la masa, aplastar con los dedos y hornear su propia merienda despierta el orgullo por crear.", skill: "Autonomía en cocina" }
+        { category: "Motricidad Fina", context: "rapido", contextLabel: "⚡ 15 min", badgeBg: "#ffb110", badgeText: "#000000", title: "Trasvase de semillas y agua con cucharas", desc: "Usando cuencos de madera, legumbres secas y embudos, practican precisión, paciencia y coordinación ojo-mano.", skill: "Concentración y pulso", productId: "wm-w12d588", productLabel: "Mesa Sensorial Montessori" },
+        { category: "Entorno Natural", context: "aire", contextLabel: "🌿 Aire libre", badgeBg: "#62aef0", badgeText: "#000000", title: "Búsqueda de tesoros por colores en el jardín", desc: "Con una huevera de cartón pintada por dentro, buscan una hoja amarilla, una piedra gris y una flor pequeña.", skill: "Observación sensorial", productId: "wm-w16e231", productLabel: "Andador Sensorial Montessori" },
+        { category: "Vida Práctica", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#f64932", badgeText: "#ffffff", title: "Amasar bolitas de pan o galletas de avena", desc: "Sentir la textura de la masa, aplastar con los dedos y hornear su propia merienda despierta el orgullo por crear.", skill: "Autonomía en cocina", productId: "wm-w10d862b", productLabel: "Set de Cocina Montessori" }
       ],
       '6-8': [
-        { category: "Ingeniería Casera", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#ffb110", badgeText: "#000000", title: "Puente de palitos de madera y cuerda", desc: "El reto es construir una estructura entre dos sillas capaz de sostener el peso de tres libros sin caerse.", skill: "Resolución de problemas" },
-        { category: "Exploración", context: "rapido", contextLabel: "⚡ 15 min", badgeBg: "#62aef0", badgeText: "#000000", title: "Cuaderno de campo y calco de cortezas", desc: "Apoyar papel sobre distintos troncos y frotar con crayones de cera para descubrir patrones ocultos de la naturaleza.", skill: "Curiosidad botánica" },
-        { category: "Narrativa", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#02093a", badgeText: "#ffffff", title: "Crear su propio juego de mesa en cartón", desc: "Diseñar el tablero, inventar las reglas de avance y tallar fichas con plastilina o piedras pintadas.", skill: "Pensamiento lógico" }
+        { category: "Ingeniería Casera", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#ffb110", badgeText: "#000000", title: "Puente de palitos de madera y cuerda", desc: "El reto es construir una estructura entre dos sillas capaz de sostener el peso de tres libros sin caerse.", skill: "Resolución de problemas", productId: "wm-w03d286", productLabel: "Caja de Herramientas Montessori" },
+        { category: "Exploración", context: "rapido", contextLabel: "⚡ 15 min", badgeBg: "#62aef0", badgeText: "#000000", title: "Cuaderno de campo y calco de cortezas", desc: "Apoyar papel sobre distintos troncos y frotar con crayones de cera para descubrir patrones ocultos de la naturaleza.", skill: "Curiosidad botánica", productId: "wm-w12b275", productLabel: "Pizarra con Caballete" },
+        { category: "Narrativa", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#02093a", badgeText: "#ffffff", title: "Crear su propio consultorio o juego de rol", desc: "Turnarse para auscultar muñecos o familiares, anotar recetas en papel y practicar empatía y comunicación.", skill: "Empatía y lenguaje", productId: "wm-w10d274", productLabel: "Kit Médico Montessori" }
       ],
       '9-12': [
-        { category: "Oficios Reales", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#f64932", badgeText: "#ffffff", title: "Carpintería básica: construir una caja o comedero", desc: "Medir con cinta métrica, lijar madera de pino y ensamblar piezas reales para colgar un comedero de aves en el balcón.", skill: "Uso de herramientas" },
-        { category: "Ciencia Viva", context: "rapido", contextLabel: "⚡ 15 min", badgeBg: "#62aef0", badgeText: "#000000", title: "Huerto de hierbas aromáticas y compostaje", desc: "Cuidar albahaca, menta y romero desde esquejes, entendiendo los ciclos de riego, sol y tierra fértil.", skill: "Responsabilidad ecológica" },
-        { category: "Arte & Técnica", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#ffb110", badgeText: "#000000", title: "Encuadernación artesanal con hilo y aguja", desc: "Doblar pliegos de papel, perforar el lomo y coser su propio diario personal para escribir o dibujar sin distracciones.", skill: "Paciencia y oficio" }
+        { category: "Oficios Reales", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#f64932", badgeText: "#ffffff", title: "Carpintería básica: construir una caja o comedero", desc: "Medir con cinta métrica, lijar madera de pino y ensamblar piezas reales para colgar un comedero de aves en el balcón.", skill: "Uso de herramientas", productId: "wm-w03d286", productLabel: "Caja de Herramientas Montessori" },
+        { category: "Ciencia Viva", context: "rapido", contextLabel: "⚡ 15 min", badgeBg: "#62aef0", badgeText: "#000000", title: "Huerto de hierbas aromáticas y compostaje", desc: "Cuidar albahaca, menta y romero desde esquejes, entendiendo los ciclos de riego, sol y tierra fértil.", skill: "Responsabilidad ecológica", productId: "wm-w12d588", productLabel: "Mesa Sensorial Montessori" },
+        { category: "Arte & Técnica", context: "lluvia", contextLabel: "🌧️ En casa", badgeBg: "#ffb110", badgeText: "#000000", title: "Dibujo técnico y bocetos en gran formato", desc: "Practicar trazos, letras y diagramas en pizarra de tiza o marcador antes de pasarlos a su cuaderno artesanal.", skill: "Paciencia y oficio", productId: "wm-w12b275", productLabel: "Pizarra con Caballete" }
       ]
     };
 
@@ -1493,8 +1498,9 @@
               ${escapeHtml(item.desc)}
             </p>
           </div>
-          <div class="pt-4 border-t border-black/[0.08] flex items-center justify-between">
+          <div class="pt-4 border-t border-black/[0.08] flex flex-col gap-2">
             <span class="text-[12px] font-medium text-black/[0.6]">Desarrolla: ${escapeHtml(item.skill)}</span>
+            ${item.productId ? `<button onclick="openProductModal('${item.productId}')" class="text-left text-[12.5px] font-semibold text-[#1a5c3e] hover:underline">Ver recomendado: ${escapeHtml(item.productLabel)} →</button>` : ''}
           </div>
         `;
         grid.appendChild(card);
@@ -1876,7 +1882,7 @@
         tagText: '#ffffff',
         price: 356.00,
         age: '1 a 3 años',
-        featuredOnHome: false,
+        featuredOnHome: true,
         image: 'assets/products/w16e231.jpg',
         images: [
           'assets/products/w16e231.jpg',
@@ -1899,7 +1905,7 @@
         tagText: '#02093a',
         price: 136.00,
         age: '3 a 7 años',
-        featuredOnHome: false,
+        featuredOnHome: true,
         image: 'assets/products/w10d862b.jpg',
         images: [
           'assets/products/w10d862b.jpg',
@@ -1923,7 +1929,7 @@
         tagText: '#ffffff',
         price: 112.00,
         age: '3 a 8 años',
-        featuredOnHome: false,
+        featuredOnHome: true,
         image: 'assets/products/w03d286.jpg',
         images: [
           'assets/products/w03d286.jpg',
@@ -1947,7 +1953,7 @@
         tagText: '#ffffff',
         price: 640.00,
         age: '3 a 10 años',
-        featuredOnHome: false,
+        featuredOnHome: true,
         image: 'assets/products/w12b275.jpg',
         images: [
           'assets/products/w12b275.jpg',
@@ -1969,7 +1975,7 @@
         tagText: '#ffffff',
         price: 80.00,
         age: '3 a 7 años',
-        featuredOnHome: false,
+        featuredOnHome: true,
         image: 'assets/products/w10d274.jpg',
         images: [
           'assets/products/w10d274.jpg',
