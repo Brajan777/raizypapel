@@ -94,17 +94,82 @@
       background-color: var(--color-pure-white);
       border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: 12px;
-      transition: transform 200ms ease, border-color 200ms ease;
+      transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 220ms ease, box-shadow 300ms ease;
     }
     .hairline-card:hover {
-      border-color: rgba(0, 0, 0, 0.18);
+      transform: translateY(-5px);
+      border-color: rgba(2, 9, 58, 0.16);
+      box-shadow: 0 14px 28px -10px rgba(2, 9, 58, 0.12);
     }
 
     .btn-transition {
-      transition: all 200ms ease;
+      transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease, box-shadow 220ms ease;
+    }
+    .btn-transition:hover {
+      transform: translateY(-2px);
     }
     .btn-transition:active {
-      transform: scale(0.98);
+      transform: scale(0.96);
+    }
+
+    /* Playful organic animations */
+    @keyframes floatOrganic {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.16) rotate(12deg); opacity: 1; }
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.38) rotate(-6deg); }
+      75% { transform: scale(0.92) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .float-organic {
+      animation: floatOrganic 5.5s ease-in-out infinite;
+    }
+    .star-twinkle {
+      animation: starTwinkle 4s ease-in-out infinite;
+    }
+    .view-enter {
+      animation: viewEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .badge-pop {
+      animation: badgePop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-organic, .star-twinkle, .view-enter, .badge-pop {
+        animation: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .hairline-card, .btn-transition, .character-mark, .hero-pill {
+        transition: none !important;
+      }
     }
 
     .character-mark {
@@ -252,10 +317,10 @@
         </button>
 
         <!-- Decorative playful shapes -->
-        <svg class="hidden lg:block absolute left-10 top-14 w-16 h-16 text-[#f64932] opacity-90 z-10 pointer-events-none" viewBox="0 0 64 64" fill="none">
+        <svg class="hidden lg:block absolute left-10 top-14 w-16 h-16 text-[#f64932] opacity-90 z-10 pointer-events-none float-organic" viewBox="0 0 64 64" fill="none">
           <path d="M8 44C16 28 24 48 34 32C44 16 48 34 56 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
         </svg>
-        <svg class="hidden lg:block absolute right-14 top-12 w-12 h-12 text-[#ffb110] z-10 pointer-events-none" viewBox="0 0 48 48" fill="none">
+        <svg class="hidden lg:block absolute right-14 top-12 w-12 h-12 text-[#ffb110] z-10 pointer-events-none star-twinkle" viewBox="0 0 48 48" fill="none">
           <path d="M24 4L27.5 20.5L44 24L27.5 27.5L24 44L20.5 27.5L4 24L20.5 20.5L24 4Z" fill="currentColor"/>
         </svg>
 
@@ -1269,7 +1334,13 @@
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) {
-          el.classList.toggle('hidden', v !== viewName);
+          const isTarget = v === viewName;
+          el.classList.toggle('hidden', !isTarget);
+          if (isTarget) {
+            el.classList.remove('view-enter');
+            void el.offsetWidth;
+            el.classList.add('view-enter');
+          }
         }
       });
 
@@ -1281,6 +1352,10 @@
       if (activeNav) {
         activeNav.classList.remove('text-[#02093a]/70');
         activeNav.classList.add('bg-white', 'text-[#02093a]', 'shadow-sm');
+      }
+
+      if (typeof observeScrollReveals === 'function') {
+        requestAnimationFrame(observeScrollReveals);
       }
 
       if (sectionId) {
@@ -2058,7 +2133,14 @@
       const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
       const totals = getCartTotals();
 
-      document.getElementById('cart-badge').textContent = totalItems;
+      const badgeEl = document.getElementById('cart-badge');
+      const prevCount = parseInt(badgeEl.textContent || '0', 10);
+      badgeEl.textContent = totalItems;
+      if (totalItems !== prevCount && totalItems > 0) {
+        badgeEl.classList.remove('badge-pop');
+        void badgeEl.offsetWidth;
+        badgeEl.classList.add('badge-pop');
+      }
       document.getElementById('cart-subtotal-price').textContent = `${STORE_CONFIG.currencySymbol}${totals.subtotal.toFixed(2)}`;
       document.getElementById('cart-shipping-price').textContent = totals.shipping === 0 ? 'Gratis' : `${STORE_CONFIG.currencySymbol}${totals.shipping.toFixed(2)}`;
       document.getElementById('cart-total-price').textContent = `${STORE_CONFIG.currencySymbol}${totals.total.toFixed(2)}`;
@@ -2313,6 +2395,43 @@
       }
     }
 
+    // --- SCROLL REVEAL & SPONTANEOUS DYNAMISM ---
+    let scrollRevealObserver = null;
+    function observeScrollReveals() {
+      const targets = document.querySelectorAll('main section, .hairline-card');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      if (!scrollRevealObserver) {
+        scrollRevealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              scrollRevealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+      }
+
+      targets.forEach((el) => {
+        if (el.dataset.revealReady) return;
+        el.dataset.revealReady = '1';
+        if (el.classList.contains('hairline-card') && el.parentElement) {
+          const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('hairline-card'));
+          const idx = siblings.indexOf(el);
+          if (idx > 0) el.style.setProperty('--reveal-delay', `${Math.min(idx, 5) * 65}ms`);
+        }
+        el.classList.add('reveal-on-scroll');
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          requestAnimationFrame(() => el.classList.add('is-visible'));
+        } else {
+          scrollRevealObserver.observe(el);
+        }
+      });
+    }
+
     // --- INITIALIZE ---
     window.addEventListener('DOMContentLoaded', () => {
       renderHomeKitsPromo();
@@ -2325,6 +2444,7 @@
         if (couponInput) couponInput.value = activeCoupon;
       }
       updateCartUI();
+      observeScrollReveals();
     });
   </script>
 </body>
