@@ -80,8 +80,10 @@
     }
 
     .nav-elevation {
-      background: linear-gradient(90deg, #ffb110 0%, #ffc947 55%, #ff9b7d 100%);
-      box-shadow: 0px 2px 10px rgba(2, 9, 58, 0.08);
+      background: rgba(255, 250, 240, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px rgba(2, 9, 58, 0.05);
     }
 
     .mockup-elevation {
@@ -159,32 +161,32 @@
     </div>
   </div>
 
-  <!-- Sticky Navigation (64px height) -->
-  <header class="sticky top-0 z-40 h-[64px] nav-elevation border-b-2 border-[#02093a]/15">
-    <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-2">
+  <!-- Sticky Navigation (68px height) -->
+  <header class="sticky top-0 z-40 h-[68px] nav-elevation border-b border-[#02093a]/[0.08]">
+    <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-3">
       <!-- Brand Mark -->
       <button onclick="navigateToView('home')" class="flex items-center gap-2.5 group text-left shrink-0">
-        <div class="w-10 h-10 rounded-[10px] overflow-hidden bg-[#f6f2ea] border border-[#02093a]/15 shadow-sm shrink-0">
+        <div class="w-10 h-10 rounded-[12px] overflow-hidden bg-[#f6f2ea] border border-[#02093a]/10 shadow-sm shrink-0">
           <img src="Raizypapel_logo.jpeg" alt="Logo Raíz & Papel" class="w-full h-full object-cover scale-125 group-hover:scale-[1.32] transition-transform" />
         </div>
         <div class="leading-tight">
           <span class="font-bold text-[16px] tracking-tight text-[#02093a] block">Raíz & Papel</span>
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#02093a]/70 hidden sm:block">Juegos Montessori</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#b18164] hidden sm:block">Juegos Montessori</span>
         </div>
       </button>
 
       <!-- Centered Nav Links (Desktop) -->
-      <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
-        <button onclick="navigateToView('home')" id="nav-btn-home" class="nav-link text-[14px] font-semibold text-[#02093a] bg-white px-4 py-2 rounded-[8px] btn-transition">Inicio</button>
-        <button onclick="navigateToView('home', 'habilidades')" class="nav-link text-[14px] font-semibold text-[#02093a]/80 hover:text-[#02093a] hover:bg-white/45 px-4 py-2 rounded-[8px] btn-transition">Pilares</button>
-        <button onclick="navigateToView('home', 'edades')" class="nav-link text-[14px] font-semibold text-[#02093a]/80 hover:text-[#02093a] hover:bg-white/45 px-4 py-2 rounded-[8px] btn-transition">Ideas por Edad</button>
-        <button onclick="navigateToView('kits')" id="nav-btn-kits" class="nav-link text-[14px] font-semibold text-[#02093a]/80 hover:text-[#02093a] hover:bg-white/45 px-4 py-2 rounded-[8px] btn-transition">Kits del Mes</button>
-        <button onclick="navigateToView('tienda')" id="nav-btn-tienda" class="nav-link text-[14px] font-semibold text-[#02093a]/80 hover:text-[#02093a] hover:bg-white/45 px-4 py-2 rounded-[8px] btn-transition">Tienda</button>
+      <nav class="hidden md:flex items-center gap-1 bg-[#02093a]/[0.04] p-1 rounded-full border border-[#02093a]/[0.06]" aria-label="Navegación principal">
+        <button onclick="navigateToView('home')" id="nav-btn-home" class="nav-link text-[13.5px] font-semibold text-[#02093a] bg-white shadow-sm px-4 py-1.5 rounded-full btn-transition">Inicio</button>
+        <button onclick="navigateToView('home', 'habilidades')" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Pilares</button>
+        <button onclick="navigateToView('home', 'edades')" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Ideas por Edad</button>
+        <button onclick="navigateToView('kits')" id="nav-btn-kits" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Kits del Mes</button>
+        <button onclick="navigateToView('tienda')" id="nav-btn-tienda" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Tienda</button>
       </nav>
 
       <!-- Right Action Buttons -->
-      <div class="flex items-center gap-2">
-        <button onclick="openCartDrawer()" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#02093a] bg-white/90 hover:bg-white px-3 py-[6px] rounded-[8px] btn-transition relative border border-black/[0.08]" aria-label="Abrir cesta de compras">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCartDrawer()" class="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#02093a] bg-white hover:bg-[#f6f5f4] px-3.5 py-[7px] rounded-full btn-transition relative border border-[#02093a]/10 shadow-sm" aria-label="Abrir cesta de compras">
           <svg class="w-4 h-4 text-[#02093a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -194,12 +196,12 @@
           <span id="cart-badge" class="px-1.5 py-0.2 rounded-full bg-[#f64932] text-white text-[11px] font-bold">0</span>
         </button>
 
-        <button onclick="openPactModal()" class="hidden sm:inline-flex bg-[#02093a] hover:bg-[#0075de] text-white text-[14px] font-medium px-[15px] py-[6px] rounded-[8px] btn-transition">
+        <button onclick="openPactModal()" class="hidden sm:inline-flex bg-[#02093a] hover:bg-[#0075de] text-white text-[13.5px] font-semibold px-4 py-[7px] rounded-full btn-transition shadow-sm">
           Crear Pacto Familiar
         </button>
 
         <!-- Mobile Menu Toggle -->
-        <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-[8px] bg-white border border-black/[0.1] flex items-center justify-center text-black" aria-label="Abrir menú" aria-expanded="false">
+        <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-full bg-white border border-[#02093a]/10 shadow-sm flex items-center justify-center text-[#02093a]" aria-label="Abrir menú" aria-expanded="false">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -947,29 +949,33 @@
 
   </main>
 
-  <!-- Vibrant Brand Footer (Matching Header Palette) -->
-  <footer class="border-t-2 border-[#02093a]/15 text-[#02093a] py-8 mt-10" style="background: linear-gradient(90deg, #ffb110 0%, #ffc947 55%, #ff9b7d 100%);">
+  <!-- Editorial Midnight Ink Footer -->
+  <footer class="bg-[#02093a] text-[#fffaf0] border-t border-white/10 py-10 mt-14">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-5 text-[14px]">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-[14px]">
         <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-[10px] overflow-hidden bg-[#f6f2ea] border border-[#02093a]/15 shadow-sm shrink-0">
+          <div class="w-12 h-12 rounded-[12px] overflow-hidden bg-[#f6f2ea] border border-white/15 shadow-sm shrink-0">
             <img src="Raizypapel_logo.jpeg" alt="Logo Raíz & Papel®" class="w-full h-full object-cover scale-125" />
           </div>
           <div>
-            <span class="font-bold text-[16px] text-[#02093a] block leading-tight">Raíz & Papel®</span>
-            <span class="text-[12px] font-medium text-[#02093a]/80">Juegos y juguetes Montessori · Infancias reales</span>
+            <span class="font-bold text-[16px] text-white block leading-tight">Raíz & Papel®</span>
+            <span class="text-[12px] font-medium text-white/65">Juegos y juguetes Montessori · Infancias reales</span>
           </div>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-semibold">
-          <button onclick="navigateToView('home')" class="hover:underline transition-colors">Inicio</button>
-          <button onclick="navigateToView('kits')" class="hover:underline transition-colors">Kits por Etapa</button>
-          <button onclick="navigateToView('tienda')" class="hover:underline transition-colors">Tienda</button>
-          <button onclick="openCartDrawer()" class="bg-[#02093a] hover:bg-[#0075de] text-white px-4 py-1.5 rounded-[8px] transition-colors">Cesta</button>
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7 font-medium text-white/75">
+          <button onclick="navigateToView('home')" class="hover:text-[#ffb110] transition-colors">Inicio</button>
+          <button onclick="navigateToView('home', 'habilidades')" class="hover:text-[#ffb110] transition-colors">Pilares</button>
+          <button onclick="navigateToView('kits')" class="hover:text-[#ffb110] transition-colors">Kits por Etapa</button>
+          <button onclick="navigateToView('tienda')" class="hover:text-[#ffb110] transition-colors">Tienda</button>
+          <button onclick="openCartDrawer()" class="bg-[#ffb110] hover:bg-[#ffc947] text-[#02093a] font-semibold px-4 py-1.5 rounded-full transition-colors shadow-sm">Cesta</button>
         </div>
       </div>
-      <div class="mt-6 pt-4 border-t border-[#02093a]/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-medium text-[#02093a]/80 text-center sm:text-left">
+      <div class="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-medium text-white/55 text-center sm:text-left">
         <span>© 2026 Raíz & Papel® · Marca Registrada. Todos los derechos reservados.</span>
-        <span>Guatemala · Envíos a todo el país</span>
+        <span class="flex items-center gap-2">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#ffb110]"></span>
+          Guatemala · Envíos a todo el país
+        </span>
       </div>
     </div>
   </footer>
@@ -1258,13 +1264,13 @@
       });
 
       document.querySelectorAll('.nav-link').forEach(btn => {
-        btn.classList.remove('bg-white', 'text-[#02093a]');
-        btn.classList.add('text-[#02093a]/80');
+        btn.classList.remove('bg-white', 'text-[#02093a]', 'shadow-sm');
+        btn.classList.add('text-[#02093a]/70');
       });
       const activeNav = document.getElementById(`nav-btn-${viewName}`);
       if (activeNav) {
-        activeNav.classList.remove('text-[#02093a]/80');
-        activeNav.classList.add('bg-white', 'text-[#02093a]');
+        activeNav.classList.remove('text-[#02093a]/70');
+        activeNav.classList.add('bg-white', 'text-[#02093a]', 'shadow-sm');
       }
 
       if (sectionId) {
