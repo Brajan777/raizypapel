@@ -704,23 +704,33 @@
 
     <!-- FINAL CONVERSION CALLOUT -->
     <section class="py-10 sm:py-14">
-      <div class="rounded-[20px] p-8 sm:p-14 text-center relative overflow-hidden border-2 border-[#f64932]/30" style="background: linear-gradient(135deg, #ffe2d8 0%, #fff1c2 55%, #d6ecff 100%);">
-        <div class="hidden sm:block absolute -left-4 -bottom-4 w-28 h-28 rounded-full bg-[#ffb110]/35"></div>
-        <div class="hidden sm:block absolute -right-4 -top-4 w-28 h-28 rounded-full bg-[#62aef0]/35"></div>
+      <div class="rounded-[20px] p-8 sm:p-14 text-center relative overflow-hidden border-2 border-[#ffb110]/50 bg-[#02093a]">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none">
+          <source src="assets/raizypapelvideofinal.mp4" type="video/mp4" />
+        </video>
 
-        <h2 class="section-heading text-[34px] sm:text-[48px] font-semibold text-black max-w-[700px] mx-auto mb-4">
-          Empieza hoy con una tarde analógica.
-        </h2>
-        <p class="font-editorial text-[18px] text-[#615d59] max-w-[560px] mx-auto mb-8">
-          No necesitas mudarte al bosque. Basta con una caja de herramientas básicas, papel, lápices y la decisión de estar presentes.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button onclick="navigateToView('kits')" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
-            Explorar Kits por Edad →
-          </button>
-          <button onclick="openPactModal()" class="bg-[#e6f3fe] hover:bg-[#d5ebfd] text-[#0075de] text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
-            Descargar Pacto Familiar en PDF
-          </button>
+        <!-- High-Contrast Readability Scrim -->
+        <div class="absolute inset-0 z-[1] pointer-events-none" style="background: linear-gradient(180deg, rgba(2, 9, 58, 0.56) 0%, rgba(17, 24, 39, 0.66) 55%, rgba(2, 9, 58, 0.76) 100%);"></div>
+
+        <div class="hidden sm:block absolute -left-4 -bottom-4 w-28 h-28 rounded-full bg-[#ffb110]/20 z-[2] pointer-events-none"></div>
+        <div class="hidden sm:block absolute -right-4 -top-4 w-28 h-28 rounded-full bg-[#62aef0]/20 z-[2] pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <h2 class="section-heading text-[34px] sm:text-[48px] font-semibold text-white max-w-[700px] mx-auto mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
+            Empieza hoy con una tarde analógica.
+          </h2>
+          <p class="font-editorial text-[18px] text-white/90 max-w-[560px] mx-auto mb-8 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
+            No necesitas mudarte al bosque. Basta con una caja de herramientas básicas, papel, lápices y la decisión de estar presentes.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="navigateToView('kits')" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-semibold px-6 py-3 rounded-[8px] btn-transition shadow-md">
+              Explorar Kits por Edad →
+            </button>
+            <button onclick="openPactModal()" class="bg-white/95 hover:bg-white text-[#02093a] text-[15px] font-semibold px-6 py-3 rounded-[8px] btn-transition shadow-md">
+              Descargar Pacto Familiar en PDF
+            </button>
+          </div>
         </div>
       </div>
     </section>
