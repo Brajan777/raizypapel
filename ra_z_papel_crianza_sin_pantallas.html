@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raíz & Papel — Infancia real, manos curiosas, cero pantallas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (substitute for NotionInter) & Source Serif 4 (substitute for Lyon Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Colors */
+      --color-notion-blue: #0075de;
+      --color-paper-warmth: #f6f5f4;
+      --color-pure-white: #ffffff;
+      --color-ink-black: #000000;
+      --color-charcoal: #111111;
+      --color-stone: #757575;
+      --color-graphite: #615d59;
+      --color-slate: #696969;
+      --color-sky-tint: #e6f3fe;
+      --color-marigold: #ffb110;
+      --color-coral: #f64932;
+      --color-peach-pill: #f6d5b8;
+      --color-saffron: #e89d01;
+      --color-vermillion: #e32d14;
+      --color-mocha: #b18164;
+      --color-signal-blue: #097fe8;
+      --color-sky-wash: #62aef0;
+      --color-midnight-ink: #02093a;
+
+      /* Fonts */
+      --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+    }
+
+    body {
+      background-color: var(--color-paper-warmth);
+      color: var(--color-ink-black);
+      font-family: var(--font-sans);
+      font-feature-settings: "lnum", "locl" 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: var(--font-serif);
+    }
+
+    /* Typography Tracking Rules */
+    .display-hero {
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    @media (min-width: 1024px) {
+      .display-hero {
+        font-size: 72px;
+        letter-spacing: -2.016px;
+        line-height: 1.15;
+      }
+    }
+
+    .section-heading {
+      letter-spacing: -1.89px;
+      line-height: 1.06;
+    }
+
+    /* Sticky Navbar Elevation */
+    .nav-elevation {
+      background-color: rgba(246, 245, 244, 0.92);
+      backdrop-filter: blur(8px);
+      box-shadow: 0px 0.7px 1.462px 0px rgba(0, 0, 0, 0.015), 0px 3px 9px 0px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Product UI Mockup Elevation (Only allowed shadow on content) */
+    .mockup-elevation {
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Hairline Border Card */
+    .hairline-card {
+      background-color: var(--color-pure-white);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+    .hairline-card:hover {
+      border-color: rgba(0, 0, 0, 0.18);
+    }
+
+    /* Notion Button Transitions */
+    .btn-transition {
+      transition: all 200ms ease;
+    }
+    .btn-transition:active {
+      transform: scale(0.98);
+    }
+
+    /* Springy Character Marks Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    .character-mark {
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .character-mark:hover {
+      transform: translateY(-6px) scale(1.08) rotate(-4deg);
+    }
+
+    /* Highlight Pill in Hero */
+    .hero-pill {
+      display: inline-block;
+      background-color: var(--color-peach-pill);
+      color: var(--color-ink-black);
+      border-radius: 9999px;
+      padding: 2px 22px 6px 22px;
+      line-height: 1.05;
+      transition: background-color 200ms ease, transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hero-pill:hover {
+      background-color: var(--color-marigold);
+      transform: rotate(-1.5deg) scale(1.02);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f6f5f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.16);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#ffb110]/40 selection:text-black">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-200 translate-y-2 opacity-0">
+    <div class="bg-[#02093a] text-white px-4 py-3 rounded-[12px] flex items-center gap-3 text-[14px] font-medium border border-black/10 mockup-elevation">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#ffb110]"></span>
+      <span id="toast-message">Acción guardada en tu cuaderno familiar.</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation (64px height) -->
+  <header class="sticky top-0 z-40 h-[64px] nav-elevation border-b border-black/[0.06]">
+    <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-8 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <button onclick="navigateToView('home')" class="flex items-center gap-2.5 group text-left">
+        <div class="w-8 h-8 rounded-[8px] bg-white border border-black/[0.12] flex items-center justify-center font-bold text-[16px] tracking-tight group-hover:border-black/30 transition-colors">
+          R
+        </div>
+        <span class="font-semibold text-[16px] tracking-tight text-black">Raíz & Papel</span>
+      </button>
+
+      <!-- Centered Muted Nav Links -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button onclick="navigateToView('home')" id="nav-btn-home" class="nav-link text-[14px] font-medium text-black px-4 py-3 rounded-[8px] btn-transition">Inicio</button>
+        <button onclick="navigateToView('home', 'habilidades')" class="nav-link text-[14px] font-medium text-black/[0.54] hover:text-black px-4 py-3 rounded-[8px] btn-transition">Pilares</button>
+        <button onclick="navigateToView('home', 'edades')" class="nav-link text-[14px] font-medium text-black/[0.54] hover:text-black px-4 py-3 rounded-[8px] btn-transition">Ideas por Edad</button>
+        <button onclick="navigateToView('kits')" id="nav-btn-kits" class="nav-link text-[14px] font-medium text-black/[0.54] hover:text-black px-4 py-3 rounded-[8px] btn-transition">Kits del Mes</button>
+        <button onclick="navigateToView('tienda')" id="nav-btn-tienda" class="nav-link text-[14px] font-medium text-black/[0.54] hover:text-black px-4 py-3 rounded-[8px] btn-transition">Tienda</button>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="openCartDrawer()" class="inline-flex items-center gap-2 text-[14px] font-medium text-black/[0.95] hover:bg-black/[0.04] px-3 py-[6px] rounded-[8px] btn-transition relative" aria-label="Abrir cesta de compras">
+          <svg class="w-4 h-4 text-black/[0.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="hidden sm:inline">Cesta</span>
+          <span id="cart-badge" class="px-1.5 py-0.2 rounded-full bg-[#ffb110] text-black text-[11px] font-bold">0</span>
+        </button>
+        <button onclick="openPactModal()" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[14px] font-medium px-[15px] py-[6px] rounded-[8px] btn-transition">
+          Crear Pacto Familiar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-8">
+
+    <!-- ==================== VISTA 1: INICIO (HOME) ==================== -->
+    <div id="view-home">
+
+    <!-- HERO SECTION -->
+    <section class="pt-12 sm:pt-16 pb-16 sm:pb-20 text-center relative">
+      
+      <!-- Decorative Squiggle Left -->
+      <svg class="hidden lg:block absolute left-16 top-24 w-16 h-16 text-[#f64932] opacity-80" viewBox="0 0 64 64" fill="none">
+        <path d="M8 44C16 28 24 48 34 32C44 16 48 34 56 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Decorative Sparkle Right -->
+      <svg class="hidden lg:block absolute right-20 top-20 w-12 h-12 text-[#ffb110]" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4L27.5 20.5L44 24L27.5 27.5L24 44L20.5 27.5L4 24L20.5 20.5L24 4Z" fill="currentColor"/>
+      </svg>
+
+      <!-- Row of 7 Illustrated Character Marks -->
+      <div class="flex items-center justify-center gap-2.5 sm:gap-3.5 mb-8 flex-wrap" aria-label="Personajes de niños exploradores">
+        <!-- Character 1: Blue border -->
+        <div onclick="showToast('Mateo (6 años): Construyó un puente con ramas y barro.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#097fe8] flex items-center justify-center" title="Mateo — Explorador de bosque">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="9" fill="#f6d5b8"/>
+            <path d="M7 15C7 9.5 11 6 16 6C21 6 25 9.5 25 15" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="13" cy="16" r="1.3" fill="#111111"/>
+            <circle cx="19" cy="16" r="1.3" fill="#111111"/>
+            <path d="M13.5 20C14.5 21.5 17.5 21.5 18.5 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Character 2: Coral border -->
+        <div onclick="showToast('Sofía (8 años): Lleva 3 semanas sin tablet y ya escribe cuentos.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#f64932] flex items-center justify-center" title="Sofía — Escritora de cuaderno">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="9" fill="#e8b896"/>
+            <circle cx="8" cy="11" r="3" fill="#111111"/>
+            <circle cx="24" cy="11" r="3" fill="#111111"/>
+            <circle cx="13" cy="16.5" r="1.3" fill="#111111"/>
+            <circle cx="19" cy="16.5" r="1.3" fill="#111111"/>
+            <path d="M14 20.5Q16 22 18 20.5" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Character 3: Marigold border -->
+        <div onclick="showToast('Lucas (5 años): Aprendió a hacer nudos marineros y atarse los zapatos.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#ffb110] flex items-center justify-center" title="Lucas — Constructor">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="9" fill="#f6d5b8"/>
+            <path d="M9 12L16 7L23 12" stroke="#f64932" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="17" r="1.3" fill="#111111"/>
+            <circle cx="19" cy="17" r="1.3" fill="#111111"/>
+            <circle cx="16" cy="20.5" r="1.6" fill="#f64932"/>
+          </svg>
+        </div>
+
+        <!-- Character 4: Sky Wash border -->
+        <div onclick="showToast('Valeria (9 años): Cultiva tomates cherry en el balcón.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#62aef0] flex items-center justify-center" title="Valeria — Botánica">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="9" fill="#d9a37c"/>
+            <path d="M16 4V8M16 6C18 4 21 5 20 7" stroke="#0075de" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="13" cy="16.5" r="1.3" fill="#111111"/>
+            <circle cx="19" cy="16.5" r="1.3" fill="#111111"/>
+            <path d="M13 20C14.5 21.8 17.5 21.8 19 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Character 5: Coral border -->
+        <div onclick="showToast('Tomás (7 años): Prepara su propio desayuno los domingos.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#f64932] flex items-center justify-center" title="Tomás — Pequeño chef">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="9" fill="#f6d5b8"/>
+            <rect x="10" y="14.5" width="4.5" height="3.5" rx="1" stroke="#111111" stroke-width="1.4"/>
+            <rect x="17.5" y="14.5" width="4.5" height="3.5" rx="1" stroke="#111111" stroke-width="1.4"/>
+            <line x1="14.5" y1="16" x2="17.5" y2="16" stroke="#111111" stroke-width="1.4"/>
+            <path d="M14 21H18" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Character 6: Signal Blue border -->
+        <div onclick="showToast('Elena (10 años): Dibuja mapas de su barrio a mano alzada.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#097fe8] flex items-center justify-center" title="Elena — Cartógrafa">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="9" fill="#e8b896"/>
+            <path d="M8 14C10 9 22 9 24 14" stroke="#b18164" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="13" cy="17" r="1.3" fill="#111111"/>
+            <circle cx="19" cy="17" r="1.3" fill="#111111"/>
+            <path d="M13.5 20.5C15 22 17 22 18.5 20.5" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Character 7: Marigold border -->
+        <div onclick="showToast('Nico (4 años): Colecciona hojas secas y piedras de río.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#ffb110] flex items-center justify-center" title="Nico — Coleccionista">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="9" fill="#f6d5b8"/>
+            <path d="M14 8C15 6 17 6 18 8" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="13" cy="16.5" r="1.3" fill="#111111"/>
+            <circle cx="19" cy="16.5" r="1.3" fill="#111111"/>
+            <path d="M14 20.2C15 21.3 17 21.3 18 20.2" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Hero Display Headline with Signature Highlight Pill -->
+      <h1 class="display-hero text-[40px] sm:text-[54px] font-medium text-black max-w-[940px] mx-auto mb-6">
+        Donde los niños <span class="hero-pill">exploran</span> el mundo real con sus manos.
+      </h1>
+
+      <!-- Editorial Serif Subhead (Lyon Text / Source Serif 4) -->
+      <p class="font-editorial text-[18px] sm:text-[20px] text-[#615d59] leading-[1.56] max-w-[680px] mx-auto mb-8">
+        Una guía práctica para familias que eligen cambiar el brillo de las pantallas por tardes de barro, lectura, cocina, carpintería y asombro frente a la naturaleza.
+      </p>
+
+      <!-- Hero CTA Button Pair (Only #0075de + #e6f3fe Ghost CTA) -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
+        <button onclick="scrollToPlanner()" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
+          Armar plan semanal sin pantallas
+        </button>
+        <button onclick="openPactModal()" class="bg-[#e6f3fe] hover:bg-[#d5ebfd] text-[#0075de] text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
+          Descargar acuerdo familiar
+        </button>
+      </div>
+
+      <!-- EMBEDDED PRODUCT UI MOCKUP (Interactive Notion-style Family Logbook) -->
+      <div id="cuaderno-interactivo" class="max-w-[1140px] mx-auto text-left">
+        <div class="bg-white rounded-[12px] border border-black/[0.08] mockup-elevation overflow-hidden">
+          
+          <!-- Mockup Top Chrome Bar -->
+          <div class="px-4 py-3 border-b border-black/[0.08] flex flex-wrap items-center justify-between gap-3 bg-[#fbfbfa]">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#f64932]"></span>
+              <span class="w-3 h-3 rounded-full bg-[#ffb110]"></span>
+              <span class="w-3 h-3 rounded-full bg-[#62aef0]"></span>
+              <span class="ml-2 text-[12px] font-medium text-black/[0.6] tracking-[0.12px]">Cuaderno Familiar / Semana 14 — Cero Pantallas</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[12px] text-[#615d59] hidden sm:inline">Haz clic en un reto para moverlo de columna</span>
+              <span class="bg-[#e6f3fe] text-[#0075de] text-[12px] font-medium px-3 py-1 rounded-full">
+                <span id="completed-counter">2</span> / 6 misiones logradas
+              </span>
+            </div>
+          </div>
+
+          <!-- Mockup Workspace Body -->
+          <div class="p-5 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <div class="inline-flex items-center gap-2 text-[12px] font-medium text-[#615d59] mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#ffb110]/25 text-black">Bitácora de Aventuras</span>
+                  <span>•</span>
+                  <span>Primavera en casa y parque</span>
+                </div>
+                <h2 class="text-[22px] sm:text-[26px] font-bold tracking-[-0.242px] text-black">
+                  Tablero de Habilidades y Descubrimientos
+                </h2>
+              </div>
+
+              <!-- Quick Add Task Input inside Mockup -->
+              <form onsubmit="addCustomMission(event)" class="flex items-center gap-2 w-full md:w-auto">
+                <input 
+                  id="new-mission-input"
+                  type="text" 
+                  placeholder="Añadir idea (ej. Hacer pan casero)..." 
+                  class="w-full md:w-64 text-[14px] px-3 py-2 rounded-[8px] border border-black/[0.12] bg-[#f6f5f4]/60 focus:bg-white focus:outline-none focus:border-[#0075de] transition-colors"
+                />
+                <button type="submit" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[14px] font-medium px-3.5 py-2 rounded-[8px] whitespace-nowrap btn-transition">
+                  + Añadir
+                </button>
+              </form>
+            </div>
+
+            <!-- 3-Column Kanban Board inside Mockup -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              
+              <!-- Column 1: Por Explorar -->
+              <div class="bg-[#f6f5f4] rounded-[12px] p-3.5 border border-black/[0.05]">
+                <div class="flex items-center justify-between mb-3 px-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium bg-[#ffb110] text-black">Por explorar</span>
+                    <span id="count-todo" class="text-[12px] font-medium text-black/[0.4]">2</span>
+                  </div>
+                </div>
+                <div id="col-todo" class="space-y-2.5 min-h-[140px]">
+                  <!-- Task Cards injected via JS -->
+                </div>
+              </div>
+
+              <!-- Column 2: Con las manos en la masa -->
+              <div class="bg-[#f6f5f4] rounded-[12px] p-3.5 border border-black/[0.05]">
+                <div class="flex items-center justify-between mb-3 px-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium bg-[#62aef0] text-black">En práctica</span>
+                    <span id="count-doing" class="text-[12px] font-medium text-black/[0.4]">2</span>
+                  </div>
+                </div>
+                <div id="col-doing" class="space-y-2.5 min-h-[140px]">
+                  <!-- Task Cards injected via JS -->
+                </div>
+              </div>
+
+              <!-- Column 3: Dominado -->
+              <div class="bg-[#f6f5f4] rounded-[12px] p-3.5 border border-black/[0.05]">
+                <div class="flex items-center justify-between mb-3 px-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium bg-[#02093a] text-white">Habilidad lograda</span>
+                    <span id="count-done" class="text-[12px] font-medium text-black/[0.4]">2</span>
+                  </div>
+                </div>
+                <div id="col-done" class="space-y-2.5 min-h-[140px]">
+                  <!-- Task Cards injected via JS -->
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BENTO ACCENT CARDS ("Un taller de habilidades en casa" — Compacted 2x2 Grid) -->
+    <section id="habilidades" class="py-10 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="section-heading text-[36px] sm:text-[48px] font-semibold text-black">
+            Cuatro pilares para crecer fuera de línea.
+          </h2>
+        </div>
+        <p class="font-editorial text-[18px] text-[#615d59] max-w-[440px]">
+          Actividades cotidianas diseñadas para convertir el hogar y el barrio en un laboratorio vivo.
+        </p>
+      </div>
+
+      <!-- Top Full-Width Accent Card: Marigold (#ffb110) -->
+      <div class="bg-[#ffb110] rounded-[12px] p-6 sm:p-8 mb-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5">
+          <span class="inline-block px-3 py-1 rounded-full bg-black text-white text-[12px] font-medium mb-3">
+            Pilar 01 • Naturaleza y Entorno
+          </span>
+          <h3 class="text-[28px] sm:text-[36px] font-medium text-black leading-[1.15] tracking-[-0.02em] mb-3">
+            Exploradores del barrio y el bosque cercano.
+          </h3>
+          <p class="text-[15px] text-black/[0.85] leading-[1.5] mb-5">
+            Salir sin prisa a recolectar hojas, identificar nubes, seguir el rastro de hormigas o plantar semillas en macetas.
+          </p>
+          <button onclick="filterGenerator('naturaleza')" class="bg-white hover:bg-white/90 text-black text-[14px] font-medium px-4 py-2 rounded-[8px] btn-transition">
+            Ver retos al aire libre →
+          </button>
+        </div>
+
+        <!-- Embedded UI Card inside Marigold Panel -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-[12px] p-4 sm:p-5 mockup-elevation border border-black/[0.08]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-black/[0.08]">
+              <span class="font-semibold text-[14px] text-black">🌿 Guía de Campo — Sábado por la mañana</span>
+              <span class="text-[12px] px-2.5 py-0.5 rounded-full bg-[#e6f3fe] text-[#0075de] font-medium">Sin reloj</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50">
+                <div class="text-[11px] font-medium text-[#615d59] mb-0.5">Observación</div>
+                <div class="text-[13px] font-semibold text-black">Encontrar 4 texturas distintas de corteza de árbol</div>
+              </div>
+              <div class="p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50">
+                <div class="text-[11px] font-medium text-[#615d59] mb-0.5">Orientación</div>
+                <div class="text-[13px] font-semibold text-black">Dibujar el mapa de regreso a casa desde el parque</div>
+              </div>
+              <div class="p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50">
+                <div class="text-[11px] font-medium text-[#615d59] mb-0.5">Botánica</div>
+                <div class="text-[13px] font-semibold text-black">Germinar lentejas o frijoles en frasco de vidrio</div>
+              </div>
+              <div class="p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50">
+                <div class="text-[11px] font-medium text-[#615d59] mb-0.5">Clima</div>
+                <div class="text-[13px] font-semibold text-black">Medir la lluvia de la semana con un vaso graduado</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Split Row: Coral (#f64932) + Sky Wash (#62aef0) + Midnight Ink (#02093a) Compacted in 3 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        
+        <!-- Coral Card (#f64932) -->
+        <div class="bg-[#f64932] rounded-[12px] p-6 flex flex-col justify-between text-white">
+          <div class="mb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-white text-black text-[12px] font-medium mb-3">
+              Pilar 02 • Oficios
+            </span>
+            <h3 class="text-[24px] sm:text-[28px] font-medium leading-[1.18] tracking-[-0.02em] mb-2.5">
+              Cocina real y herramientas.
+            </h3>
+            <p class="text-[15px] text-white/90 leading-[1.5]">
+              Pelar verduras, usar un martillo ligero o coser un botón les da confianza profunda en sí mismos.
+            </p>
+          </div>
+          <div class="bg-white text-black rounded-[12px] p-3.5 mockup-elevation">
+            <div class="text-[11px] font-medium text-[#757575] mb-1">PROYECTO DE DOMINGO</div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-[14px]">Amasar pan trenzado</div>
+              <span class="px-2 py-0.5 rounded-full bg-[#ffb110] text-black text-[11px] font-medium shrink-0">60 min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sky Wash Card (#62aef0) -->
+        <div class="bg-[#62aef0] rounded-[12px] p-6 flex flex-col justify-between text-black">
+          <div class="mb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-black text-white text-[12px] font-medium mb-3">
+              Pilar 03 • Arte y Papel
+            </span>
+            <h3 class="text-[24px] sm:text-[28px] font-medium leading-[1.18] tracking-[-0.02em] mb-2.5">
+              Historias y teatro de sombras.
+            </h3>
+            <p class="text-[15px] text-black/[0.85] leading-[1.5]">
+              Crean sus propios cómics engrapados, juegos de mesa con cartón y obras con sábanas.
+            </p>
+          </div>
+          <div class="bg-white text-black rounded-[12px] p-3.5 mockup-elevation">
+            <div class="text-[11px] font-medium text-[#757575] mb-1.5">CAJA DE MATERIALES</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-[#f6f5f4] border border-black/[0.08] text-[11px] font-medium">Cartón</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#f6f5f4] border border-black/[0.08] text-[11px] font-medium">Acuarelas</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#f6f5f4] border border-black/[0.08] text-[11px] font-medium">Cuerda</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Feature Card Island: Midnight Ink (#02093a) -->
+        <div class="bg-[#02093a] text-white rounded-[12px] p-6 flex flex-col justify-between">
+          <div class="mb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#ffb110] text-black text-[12px] font-medium mb-3">
+              Pilar 04 • Ritual Nocturno
+            </span>
+            <h3 class="text-[24px] sm:text-[28px] font-medium leading-[1.18] tracking-[-0.02em] mb-2.5">
+              Lectura en voz alta y calma.
+            </h3>
+            <p class="text-[15px] text-white/80 leading-[1.5]">
+              Apagar pantallas dos horas antes de dormir transforma el descanso infantil con luz cálida y libros.
+            </p>
+          </div>
+          <div class="bg-white/[0.08] border border-white/[0.12] rounded-[12px] p-3.5 text-[13px] text-white/90">
+            <div class="text-[11px] uppercase tracking-wider text-[#ffb110] font-semibold mb-1">19:30 hrs</div>
+            <div>Teléfonos en la cesta + 20 min de cuento compartido.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE IDEA & SKILL GENERATOR BY AGE + TIME/WEATHER CONTEXT -->
+    <section id="edades" class="py-12 sm:py-16">
+      <div class="hairline-card p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/[0.08]">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#e6f3fe] text-[#0075de] text-[12px] font-medium mb-3">
+              Generador de Actividades Sin Pantallas
+            </span>
+            <h2 class="section-heading text-[32px] sm:text-[42px] font-semibold text-black mb-4">
+              ¿Qué hacemos hoy en lugar de ver tele?
+            </h2>
+
+            <!-- Context / Time Quick Filter Tags -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[12px] font-medium text-[#615d59] mr-1">Momento:</span>
+              <button onclick="setContextFilter('todos')" id="ctx-btn-todos" class="ctx-pill px-3 py-1 rounded-full text-[12px] font-medium bg-black text-white btn-transition">
+                Cualquier momento
+              </button>
+              <button onclick="setContextFilter('rapido')" id="ctx-btn-rapido" class="ctx-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#f6f5f4] border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition">
+                ⚡ 15 min rápidos
+              </button>
+              <button onclick="setContextFilter('lluvia')" id="ctx-btn-lluvia" class="ctx-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#f6f5f4] border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition">
+                🌧️ En casa (lluvia)
+              </button>
+            </div>
+          </div>
+
+          <!-- Age Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por edad">
+            <button onclick="setAgeFilter('3-5')" id="age-btn-3-5" class="age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#0075de] text-white btn-transition">
+              3 a 5 años
+            </button>
+            <button onclick="setAgeFilter('6-8')" id="age-btn-6-8" class="age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#f6f5f4] text-black/[0.7] hover:text-black btn-transition">
+              6 a 8 años
+            </button>
+            <button onclick="setAgeFilter('9-12')" id="age-btn-9-12" class="age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#f6f5f4] text-black/[0.7] hover:text-black btn-transition">
+              9 a 12 años
+            </button>
+          </div>
+        </div>
+
+        <!-- Activity Cards Grid -->
+        <div id="activities-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-8">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EDITORIAL PULL QUOTE (Lyon Text / Source Serif 4) -->
+    <section class="py-10 sm:py-14">
+      <div class="max-w-[820px] mx-auto text-center px-4">
+        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#ffb110]/25 text-black mb-6 font-editorial text-[24px]">
+          “
+        </div>
+        <blockquote class="font-editorial text-[24px] sm:text-[32px] text-black leading-[1.3] mb-5">
+          Cuando quitamos las pantallas de la mesa y de las tardes, al principio hubo veinte minutos de quejas. Al tercer día, nuestros hijos habían construido una ciudad de cartón en la sala y volvieron a reírse juntos.
+        </blockquote>
+        <div class="text-[14px] font-medium text-[#615d59]">
+          — Carolina y Andrés, padres de Leo (7) y Clara (4)
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION CALLOUT -->
+    <section class="py-12 sm:py-20">
+      <div class="bg-white border border-black/[0.08] rounded-[12px] p-8 sm:p-14 text-center relative overflow-hidden">
+        <!-- Decorative Corner Marks -->
+        <div class="hidden sm:block absolute -left-4 -bottom-4 w-24 h-24 rounded-full bg-[#ffb110]/20"></div>
+        <div class="hidden sm:block absolute -right-4 -top-4 w-24 h-24 rounded-full bg-[#62aef0]/20"></div>
+
+        <h2 class="section-heading text-[34px] sm:text-[48px] font-semibold text-black max-w-[700px] mx-auto mb-4">
+          Empieza hoy con una tarde analógica.
+        </h2>
+        <p class="font-editorial text-[18px] text-[#615d59] max-w-[560px] mx-auto mb-8">
+          No necesitas mudarte al bosque. Basta con una caja de herramientas básicas, papel, lápices y la decisión de estar presentes.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="openPactModal()" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
+            Descargar Pacto Familiar en PDF
+          </button>
+          <button onclick="navigateToView('kits')" class="bg-[#e6f3fe] hover:bg-[#d5ebfd] text-[#0075de] text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
+            Explorar Kits por Edad →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    </div> <!-- Fin de #view-home -->
+
+    <!-- ==================== VISTA 2: PÁGINA EXCLUSIVA DE KITS DEL MES ==================== -->
+    <div id="view-kits" class="hidden">
+
+    <!-- Top Breadcrumb / Back Navigation Bar -->
+    <div class="pt-8 pb-2 flex items-center justify-between">
+      <button onclick="navigateToView('home')" class="inline-flex items-center gap-2 text-[14px] font-medium text-[#615d59] hover:text-black bg-white border border-black/[0.08] px-3.5 py-2 rounded-[8px] btn-transition">
+        <span>←</span>
+        <span>Volver al cuaderno principal</span>
+      </button>
+      <span class="text-[12px] font-medium text-[#615d59] hidden sm:inline">Raíz & Papel / Cajas Mensuales</span>
+    </div>
+
+    <!-- KITS MENSUALES ("La Caja del Mes" — Suscripción vs Compra Única) -->
+    <section id="kits-mensuales" class="py-8 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#ffb110]/25 text-black text-[12px] font-medium mb-3">
+            Suscripción o Compra Única
+          </span>
+          <h1 class="section-heading text-[38px] sm:text-[54px] font-semibold text-black">
+            Kits de Oficios listos para abrir.
+          </h1>
+        </div>
+        <p class="font-editorial text-[18px] text-[#615d59] max-w-[440px]">
+          Todo lo necesario para 3 tardes completas sin pantallas llega a tu puerta cada mes, adaptado a la etapa de tus hijos.
+        </p>
+      </div>
+
+      <!-- Featured Monthly Kit Panel (Dynamic Accent Color + Character Marks + Emotional Story) -->
+      <div id="kit-showcase-panel" class="bg-[#ffb110] rounded-[12px] p-6 sm:p-10 relative overflow-hidden transition-colors duration-200">
+        
+        <!-- Decorative Hand-Drawn Sparkle & Squiggle Marks -->
+        <svg class="hidden sm:block absolute right-8 top-6 w-10 h-10 text-black/15 pointer-events-none" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4L27.5 20.5L44 24L27.5 27.5L24 44L20.5 27.5L4 24L20.5 20.5L24 4Z" fill="currentColor"/>
+        </svg>
+        <svg class="hidden lg:block absolute left-1/2 bottom-4 w-20 h-8 text-black/15 pointer-events-none" viewBox="0 0 80 32" fill="none">
+          <path d="M4 22C16 8 28 28 40 14C52 0 64 22 76 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          
+          <!-- Left Column: Kit Selector, Character Companions & Emotional Hook -->
+          <div class="lg:col-span-6">
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+              <span id="kit-season-badge" class="px-3 py-1 rounded-full bg-black text-white text-[12px] font-medium">Edición de Temporada</span>
+              <span class="px-3 py-1 rounded-full bg-white text-black text-[12px] font-medium">Envío en caja reciclada</span>
+            </div>
+
+            <!-- Age Tabs for Kit -->
+            <div class="inline-flex flex-wrap p-1 rounded-[8px] bg-black/[0.1] mb-6" role="tablist">
+              <button onclick="selectKitTier('explorador')" id="kit-tab-explorador" class="kit-tab px-3.5 py-1.5 rounded-[6px] text-[13px] font-medium bg-white text-black transition-all">
+                3–5 años · Semilla
+              </button>
+              <button onclick="selectKitTier('artesano')" id="kit-tab-artesano" class="kit-tab px-3.5 py-1.5 rounded-[6px] text-[13px] font-medium text-black/[0.75] hover:text-black transition-all">
+                6–8 años · Taller
+              </button>
+              <button onclick="selectKitTier('maestro')" id="kit-tab-maestro" class="kit-tab px-3.5 py-1.5 rounded-[6px] text-[13px] font-medium text-black/[0.75] hover:text-black transition-all">
+                9–12 años · Oficio
+              </button>
+            </div>
+
+            <!-- Character Marks Companion Row for this Kit -->
+            <div class="flex items-center gap-3 mb-4">
+              <div id="kit-characters-row" class="flex items-center -space-x-2">
+                <!-- Populated dynamically with the illustrated character avatars -->
+              </div>
+              <span id="kit-emotion-tagline" class="text-[13px] font-semibold tracking-tight text-black">
+                “El asombro de crear con sus propias manos”
+              </span>
+            </div>
+
+            <h3 id="kit-title" class="text-[28px] sm:text-[36px] font-semibold text-black leading-[1.15] tracking-[-0.02em] mb-3">
+              Kit Pequeño Botánico & Arcilla
+            </h3>
+            <p id="kit-desc" class="text-[16px] text-black/[0.88] leading-[1.5] mb-5">
+              Diseñado para manos curiosas: incluye masa de arcilla natural secado al aire, prensa de madera para flores, lupa irrompible y tarjetas ilustradas sin texto.
+            </p>
+
+            <!-- Editorial Parent Emotional Quote Box -->
+            <div id="kit-quote-box" class="bg-white/85 rounded-[12px] p-3.5 mb-5 border border-black/[0.08]">
+              <p id="kit-quote-text" class="font-editorial italic text-[15px] text-[#111111] leading-[1.45]">
+                “Nico pasó dos horas seguidas prensando hojas del parque y olvidó por completo pedir caricaturas.”
+              </p>
+              <span id="kit-quote-author" class="block text-[12px] font-medium text-[#615d59] mt-1">
+                — Laura, mamá de Nico (4 años)
+              </span>
+            </div>
+
+            <!-- Purchase Mode Toggle: Suscripción Mensual (-15%) vs Compra Única -->
+            <div class="bg-white/90 rounded-[12px] p-2 mb-5 border border-black/[0.08] inline-flex flex-wrap gap-1.5">
+              <button onclick="setPurchaseMode('subscription')" id="mode-btn-subscription" class="px-3.5 py-2 rounded-[8px] text-[13px] font-semibold bg-black text-white transition-all flex items-center gap-2">
+                <span>Suscripción mensual</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#ffb110] text-black text-[11px] font-bold">Ahorra 15%</span>
+              </button>
+              <button onclick="setPurchaseMode('once')" id="mode-btn-once" class="px-3.5 py-2 rounded-[8px] text-[13px] font-medium text-black/[0.7] hover:text-black transition-all">
+                Compra única
+              </button>
+            </div>
+
+            <!-- Price & Action Row -->
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <div class="bg-white px-4 py-2 rounded-[8px] border border-black/[0.08]">
+                <span id="kit-price-label" class="text-[12px] text-[#615d59] block">Suscripción mensual · Cancela cuando quieras</span>
+                <div class="flex items-baseline gap-2">
+                  <span id="kit-price" class="text-[22px] font-bold text-black">$24.65</span>
+                  <span id="kit-original-price" class="text-[14px] text-[#757575] line-through">$29.00</span>
+                </div>
+              </div>
+              <button onclick="addSelectedKitToCart()" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium px-6 py-3.5 rounded-[8px] btn-transition">
+                Regalar esta experiencia →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: White Card showing "What's Inside the Box" -->
+          <div class="lg:col-span-6 relative">
+            <!-- Floating Character Mark on Top-Right Corner of White Box -->
+            <div id="kit-floating-avatar" class="character-mark hidden sm:flex absolute -top-5 -right-3 w-12 h-12 rounded-full bg-white border-2 border-[#097fe8] items-center justify-center z-20" title="¡Listo para explorar!">
+              <!-- Injected via JS -->
+            </div>
+
+            <div class="bg-white rounded-[12px] p-6 sm:p-7 mockup-elevation border border-black/[0.08]">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-black/[0.08]">
+                <span class="font-bold text-[15px] text-black">📦 ¿Qué incluye esta caja?</span>
+                <span id="kit-projects-badge" class="px-2.5 py-0.5 rounded-full bg-[#e6f3fe] text-[#0075de] text-[12px] font-medium">3 proyectos completos</span>
+              </div>
+              <ul id="kit-items-list" class="space-y-3 text-[14px] text-[#111111] mb-6">
+                <!-- Populated by JS -->
+              </ul>
+              <div class="p-3.5 rounded-[8px] bg-[#f6f5f4] border border-black/[0.06] flex items-center justify-between text-[13px]">
+                <span class="text-[#615d59]">Incluye libreta de bitácora e insignias</span>
+                <span class="font-semibold text-black">100% libre de plásticos</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Badges & Safety Guarantees for Parents (En página de Kits) -->
+    <section class="py-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-[12px] p-4 border border-black/[0.08] flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-[8px] bg-[#ffb110]/20 text-black flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="text-[14px] font-bold text-black">Materiales no tóxicos certificados</div>
+            <div class="text-[12px] text-[#615d59]">Maderas sin barnices químicos, arcillas naturales y tintas al agua.</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-[12px] p-4 border border-black/[0.08] flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-[8px] bg-[#62aef0]/25 text-[#0075de] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="text-[14px] font-bold text-black">Diseñado con pedagogos Montessori</div>
+            <div class="text-[12px] text-[#615d59]">Cada herramienta respeta la ergonomía y autonomía real de cada edad.</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-[12px] p-4 border border-black/[0.08] flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-[8px] bg-[#f64932]/15 text-[#f64932] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <div class="text-[14px] font-bold text-black">Garantía de tarde sin pantallas</div>
+            <div class="text-[12px] text-[#615d59]">Si tus hijos no conectan con el kit, te devolvemos el 100% sin preguntas.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ para Padres dentro de Kits -->
+    <section id="faq" class="py-12 sm:py-16">
+      <div class="max-w-[820px] mx-auto">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] font-medium text-black/[0.6] mb-3">
+            Preguntas Frecuentes sobre los Kits
+          </span>
+          <h2 class="section-heading text-[32px] sm:text-[42px] font-semibold text-black">
+            Dudas habituales de las familias.
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="hairline-card p-5 group" open>
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-[16px] text-black list-none">
+              <span>¿Cómo funciona la suscripción mensual a los Kits y cómo se cancela?</span>
+              <span class="text-[#0075de] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-[15px] text-[#615d59] leading-[1.55] mt-3 pt-3 border-t border-black/[0.06]">
+              Recibes una caja nueva cada mes con 3 proyectos distintos según la edad elegida. Puedes pausar, cambiar de etapa cuando tu hijo cumpla años o cancelar en un clic desde tu correo sin permanencia mínima.
+            </p>
+          </details>
+
+          <details class="hairline-card p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-[16px] text-black list-none">
+              <span>¿Son seguras las herramientas reales (martillos, serruchos, lupas) para niños?</span>
+              <span class="text-[#0075de] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-[15px] text-[#615d59] leading-[1.55] mt-3 pt-3 border-t border-black/[0.06]">
+              Sí. Seleccionamos herramientas ligeras con mangos ergonómicos para manos pequeñas y maderas blandas como pino o tilo. Cada caja indica claramente qué pasos fomentan la autonomía y en cuáles se sugiere acompañamiento adulto.
+            </p>
+          </details>
+
+          <details class="hairline-card p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-[16px] text-black list-none">
+              <span>¿Qué pasa si tengo dos hijos de edades distintas en casa?</span>
+              <span class="text-[#0075de] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-[15px] text-[#615d59] leading-[1.55] mt-3 pt-3 border-t border-black/[0.06]">
+              Nuestros proyectos están pensados para fomentar la colaboración entre hermanos: mientras el mayor mide o ensambla, el menor lija, clasifica o pinta. También puedes añadir kits individuales para cada etapa en la misma cesta.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    </div> <!-- Fin de #view-kits -->
+
+    <!-- ==================== VISTA 3: PÁGINA DE TIENDA CURADA ==================== -->
+    <div id="view-tienda" class="hidden">
+
+    <!-- Top Breadcrumb / Back Navigation Bar -->
+    <div class="pt-8 pb-2 flex items-center justify-between">
+      <button onclick="navigateToView('home')" class="inline-flex items-center gap-2 text-[14px] font-medium text-[#615d59] hover:text-black bg-white border border-black/[0.08] px-3.5 py-2 rounded-[8px] btn-transition">
+        <span>←</span>
+        <span>Volver al inicio</span>
+      </button>
+      <button onclick="navigateToView('kits')" class="text-[13px] font-medium text-[#0075de] hover:underline">
+        Ver suscripción a Kits del Mes →
+      </button>
+    </div>
+
+    <!-- TIENDA CURADA ("Herramientas Reales") -->
+    <section id="tienda" class="py-8 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#e6f3fe] text-[#0075de] text-[12px] font-medium mb-3">
+            Tienda de Herramientas y Papel
+          </span>
+          <h1 class="section-heading text-[38px] sm:text-[54px] font-semibold text-black">
+            Objetos reales para manos capaces.
+          </h1>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar productos de tienda">
+          <button onclick="filterStore('todos')" id="store-btn-todos" class="store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#0075de] text-white btn-transition">
+            Todos
+          </button>
+          <button onclick="filterStore('exploracion')" id="store-btn-exploracion" class="store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition">
+            Exploración
+          </button>
+          <button onclick="filterStore('oficios')" id="store-btn-oficios" class="store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition">
+            Oficios
+          </button>
+          <button onclick="filterStore('papel')" id="store-btn-papel" class="store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition">
+            Papel e Imprimibles
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    </div> <!-- Fin de #view-tienda -->
+
+  </main>
+
+  <!-- Minimal Warm Footer -->
+  <footer class="border-t border-black/[0.08] py-10 mt-8">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#615d59]">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-black">Raíz & Papel</span>
+        <span>•</span>
+        <span>Cuaderno abierto para infancias reales</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <button onclick="navigateToView('home')" class="hover:text-black transition-colors">Inicio</button>
+        <button onclick="navigateToView('kits')" class="hover:text-black transition-colors">Kits del Mes</button>
+        <button onclick="navigateToView('tienda')" class="hover:text-black transition-colors">Tienda</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER CART DRAWER (Cesta Familiar) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/40 backdrop-blur-[2px]">
+    <div class="bg-[#f6f5f4] w-full max-w-[420px] h-full flex flex-col border-l border-black/[0.1] mockup-elevation">
+      <!-- Drawer Header -->
+      <div class="p-5 bg-white border-b border-black/[0.08] flex items-center justify-between">
+        <div>
+          <h3 class="text-[18px] font-bold text-black">Cesta Familiar</h3>
+          <p class="text-[12px] text-[#615d59]">Envío gratuito en pedidos mayores a $45</p>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-[8px] hover:bg-[#f6f5f4] flex items-center justify-center text-black/[0.6] hover:text-black">
+          ✕
+        </button>
+      </div>
+
+      <!-- Drawer Body (Cart Items) -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-5 bg-white border-t border-black/[0.08]">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[14px] text-[#615d59]">Total estimado</span>
+          <span id="cart-total-price" class="text-[20px] font-bold text-black">$0.00</span>
+        </div>
+        <button onclick="checkoutCart()" class="w-full bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium py-3 rounded-[8px] btn-transition">
+          Confirmar pedido analógico
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODAL: PACTO FAMILIAR IMPRIMIBLE + LEAD MAGNET -->
+  <div id="pact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[2px] p-4">
+    <div class="bg-white border border-black/[0.12] rounded-[12px] max-w-[540px] w-full p-6 sm:p-8 mockup-elevation relative">
+      <button onclick="closePactModal()" class="absolute top-5 right-5 w-8 h-8 rounded-[8px] hover:bg-[#f6f5f4] flex items-center justify-center text-black/[0.6] hover:text-black">
+        ✕
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-[#f6d5b8] text-black text-[12px] font-medium mb-3">
+        Regalo para tu hogar · PDF Imprimible
+      </span>
+      <h3 class="text-[26px] font-bold tracking-[-0.242px] text-black mb-2">
+        Nuestro Pacto Sin Pantallas
+      </h3>
+      <p class="font-editorial text-[16px] text-[#615d59] mb-5">
+        Marca las reglas de tu familia y te enviamos el <strong>PDF listo para pegar en la nevera</strong> más un reto analógico cada viernes.
+      </p>
+
+      <div class="space-y-2.5 mb-5">
+        <label class="flex items-start gap-3 p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50 cursor-pointer">
+          <input type="checkbox" checked class="mt-1 accent-[#0075de]" />
+          <span class="text-[14px] text-black"><strong>Mesa sagrada:</strong> Desayunos, comidas y cenas 100% libres de teléfonos y televisión.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50 cursor-pointer">
+          <input type="checkbox" checked class="mt-1 accent-[#0075de]" />
+          <span class="text-[14px] text-black"><strong>Hora dorada al aire libre:</strong> Al menos 60 minutos diarios de parque, jardín o caminata.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50 cursor-pointer">
+          <input type="checkbox" checked class="mt-1 accent-[#0075de]" />
+          <span class="text-[14px] text-black"><strong>Sábados de oficio:</strong> Cocinar juntos, reparar algo en casa o hacer manualidades sin prisa.</span>
+        </label>
+      </div>
+
+      <!-- Lead Magnet Email Capture Form -->
+      <form onsubmit="confirmPact(event)" class="space-y-3">
+        <div>
+          <label for="lead-email-input" class="block text-[12px] font-medium text-[#615d59] mb-1">¿A qué correo te enviamos el PDF ilustrado?</label>
+          <input 
+            id="lead-email-input" 
+            type="email" 
+            required 
+            placeholder="tu.correo@familia.com" 
+            class="w-full text-[14px] px-3.5 py-2.5 rounded-[8px] border border-black/[0.15] bg-[#f6f5f4]/50 focus:bg-white focus:outline-none focus:border-[#0075de]"
+          />
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePactModal()" class="px-4 py-2 rounded-[8px] text-[14px] font-medium text-black/[0.7] hover:bg-[#f6f5f4] btn-transition">
+            Cerrar
+          </button>
+          <button type="submit" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[14px] font-medium px-5 py-2.5 rounded-[8px] btn-transition">
+            Recibir PDF y copiar pacto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden textarea for safe clipboard fallback -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // --- MULTI-PAGE VIEW ROUTER (SPA Navigation without scrolling to sections) ---
+    function navigateToView(viewName, sectionId = null) {
+      const views = ['home', 'kits', 'tienda'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      });
+
+      // Update active state in top navigation
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('text-black', 'bg-black/[0.04]');
+        btn.classList.add('text-black/[0.54]');
+      });
+      const activeNav = document.getElementById(`nav-btn-${viewName}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-black/[0.54]');
+        activeNav.classList.add('text-black', 'bg-black/[0.04]');
+      }
+
+      // If a specific sub-section inside 'home' was requested, scroll to it; otherwise jump cleanly to top of new page
+      if (sectionId) {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    // --- STATE FOR KANBAN BOARD ---
+    let missions = [
+      { id: 1, title: "Recolectar 5 hojas distintas y pegarlas en el cuaderno", tag: "Naturaleza", tagColor: "#ffb110", status: "todo", age: "4-8 años" },
+      { id: 2, title: "Preparar limonada exprimiendo los limones a mano", tag: "Cocina", tagColor: "#f64932", status: "todo", age: "3-7 años" },
+      { id: 3, title: "Construir un fuerte con sábanas y pinzas de ropa", tag: "Juego libre", tagColor: "#62aef0", status: "doing", age: "Todas" },
+      { id: 4, title: "Aprender a hacer el nudo cuadrado y atar agujetas", tag: "Destreza", tagColor: "#ffb110", status: "doing", age: "5-9 años" },
+      { id: 5, title: "Leer 20 minutos en voz alta antes de dormir", tag: "Lectura", tagColor: "#e6f3fe", status: "done", age: "Todas" },
+      { id: 6, title: "Plantar semillas de albahaca en una maceta reciclada", tag: "Huerto", tagColor: "#62aef0", status: "done", age: "4-10 años" }
+    ];
+
+    // --- ACTIVITIES DATABASE BY AGE & CONTEXT ---
+    const activitiesByAge = {
+      '3-5': [
+        {
+          category: "Motricidad Fina",
+          context: "rapido",
+          contextLabel: "⚡ 15 min",
+          badgeBg: "#ffb110",
+          badgeText: "#000000",
+          title: "Trasvase de semillas y agua con cucharas",
+          desc: "Usando cuencos de madera, legumbres secas y embudos, practican precisión, paciencia y coordinación ojo-mano.",
+          skill: "Concentración y pulso"
+        },
+        {
+          category: "Entorno Natural",
+          context: "aire",
+          contextLabel: "🌿 Aire libre",
+          badgeBg: "#62aef0",
+          badgeText: "#000000",
+          title: "Búsqueda de tesoros por colores en el jardín",
+          desc: "Con una huevera de cartón pintada por dentro, buscan una hoja amarilla, una piedra gris y una flor pequeña.",
+          skill: "Observación sensorial"
+        },
+        {
+          category: "Vida Práctica",
+          context: "lluvia",
+          contextLabel: "🌧️ En casa",
+          badgeBg: "#f64932",
+          badgeText: "#ffffff",
+          title: "Amasar bolitas de pan o galletas de avena",
+          desc: "Sentir la textura de la masa, aplastar con los dedos y hornear su propia merienda despierta el orgullo por crear.",
+          skill: "Autonomía en cocina"
+        }
+      ],
+      '6-8': [
+        {
+          category: "Ingeniería Casera",
+          context: "lluvia",
+          contextLabel: "🌧️ En casa",
+          badgeBg: "#ffb110",
+          badgeText: "#000000",
+          title: "Puente de palitos de madera y cuerda",
+          desc: "El reto es construir una estructura entre dos sillas capaz de sostener el peso de tres libros sin caerse.",
+          skill: "Resolución de problemas"
+        },
+        {
+          category: "Exploración",
+          context: "rapido",
+          contextLabel: "⚡ 15 min",
+          badgeBg: "#62aef0",
+          badgeText: "#000000",
+          title: "Cuaderno de campo y calco de cortezas",
+          desc: "Apoyar papel sobre distintos troncos y frotar con crayones de cera para descubrir patrones ocultos de la naturaleza.",
+          skill: "Curiosidad botánica"
+        },
+        {
+          category: "Narrativa",
+          context: "lluvia",
+          contextLabel: "🌧️ En casa",
+          badgeBg: "#02093a",
+          badgeText: "#ffffff",
+          title: "Crear su propio juego de mesa en cartón",
+          desc: "Diseñar el tablero, inventar las reglas de avance y tallar fichas con plastilina o piedras pintadas.",
+          skill: "Pensamiento lógico"
+        }
+      ],
+      '9-12': [
+        {
+          category: "Oficios Reales",
+          context: "lluvia",
+          contextLabel: "🌧️ En casa",
+          badgeBg: "#f64932",
+          badgeText: "#ffffff",
+          title: "Carpintería básica: construir una caja o comedero",
+          desc: "Medir con cinta métrica, lijar madera de pino y ensamblar piezas reales para colgar un comedero de aves en el balcón.",
+          skill: "Uso de herramientas"
+        },
+        {
+          category: "Ciencia Viva",
+          context: "rapido",
+          contextLabel: "⚡ 15 min",
+          badgeBg: "#62aef0",
+          badgeText: "#000000",
+          title: "Huerto de hierbas aromáticas y compostaje",
+          desc: "Cuidar albahaca, menta y romero desde esquejes, entendiendo los ciclos de riego, sol y tierra fértil.",
+          skill: "Responsabilidad ecológica"
+        },
+        {
+          category: "Arte & Técnica",
+          context: "lluvia",
+          contextLabel: "🌧️ En casa",
+          badgeBg: "#ffb110",
+          badgeText: "#000000",
+          title: "Encuadernación artesanal con hilo y aguja",
+          desc: "Doblar pliegos de papel, perforar el lomo y coser su propio diario personal para escribir o dibujar sin distracciones.",
+          skill: "Paciencia y oficio"
+        }
+      ]
+    };
+
+    let currentAgeFilter = '3-5';
+    let currentContextFilter = 'todos';
+
+    // --- RENDER KANBAN BOARD ---
+    function renderKanban() {
+      const colTodo = document.getElementById('col-todo');
+      const colDoing = document.getElementById('col-doing');
+      const colDone = document.getElementById('col-done');
+
+      colTodo.innerHTML = '';
+      colDoing.innerHTML = '';
+      colDone.innerHTML = '';
+
+      let counts = { todo: 0, doing: 0, done: 0 };
+
+      missions.forEach(m => {
+        counts[m.status]++;
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-[8px] p-3 border border-black/[0.08] hover:border-black/[0.22] cursor-pointer btn-transition group";
+        card.onclick = () => advanceMission(m.id);
+
+        const nextLabel = m.status === 'todo' ? 'Iniciar →' : (m.status === 'doing' ? 'Completar ✓' : 'Reiniciar ↺');
+        const textColor = m.tagColor === '#f64932' ? '#ffffff' : '#000000';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium" style="background-color: ${m.tagColor}; color: ${textColor};">
+              ${m.tag}
+            </span>
+            <span class="text-[11px] font-medium text-[#0075de] opacity-80 group-hover:opacity-100">
+              ${nextLabel}
+            </span>
+          </div>
+          <div class="text-[14px] font-medium text-black leading-[1.35] ${m.status === 'done' ? 'line-through text-black/[0.5]' : ''}">
+            ${m.title}
+          </div>
+          <div class="mt-2 text-[11px] text-[#757575]">
+            Edad sugerida: ${m.age}
+          </div>
+        `;
+
+        if (m.status === 'todo') colTodo.appendChild(card);
+        if (m.status === 'doing') colDoing.appendChild(card);
+        if (m.status === 'done') colDone.appendChild(card);
+      });
+
+      document.getElementById('count-todo').textContent = counts.todo;
+      document.getElementById('count-doing').textContent = counts.doing;
+      document.getElementById('count-done').textContent = counts.done;
+      document.getElementById('completed-counter').textContent = counts.done;
+    }
+
+    function advanceMission(id) {
+      const mission = missions.find(m => m.id === id);
+      if (!mission) return;
+
+      if (mission.status === 'todo') {
+        mission.status = 'doing';
+        showToast(`En práctica: "${mission.title}"`);
+      } else if (mission.status === 'doing') {
+        mission.status = 'done';
+        showToast(`¡Habilidad lograda! "${mission.title}"`);
+      } else {
+        mission.status = 'todo';
+        showToast(`Movido a "Por explorar"`);
+      }
+      renderKanban();
+    }
+
+    function addCustomMission(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-mission-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      missions.unshift({
+        id: Date.now(),
+        title: text,
+        tag: "Idea familiar",
+        tagColor: "#ffb110",
+        status: "todo",
+        age: "En familia"
+      });
+
+      input.value = '';
+      renderKanban();
+      showToast('Nueva actividad añadida a "Por explorar".');
+    }
+
+    // --- RENDER ACTIVITIES BY AGE & CONTEXT ---
+    function setAgeFilter(ageKey) {
+      currentAgeFilter = ageKey;
+      document.querySelectorAll('.age-pill').forEach(btn => {
+        btn.className = "age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#f6f5f4] text-black/[0.7] hover:text-black btn-transition";
+      });
+      const activeBtn = document.getElementById(`age-btn-${ageKey}`);
+      if (activeBtn) {
+        activeBtn.className = "age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#0075de] text-white btn-transition";
+      }
+      renderActivitiesGrid();
+    }
+
+    function setContextFilter(ctxKey) {
+      currentContextFilter = ctxKey;
+      document.querySelectorAll('.ctx-pill').forEach(btn => {
+        btn.className = "ctx-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#f6f5f4] border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition";
+      });
+      const activeBtn = document.getElementById(`ctx-btn-${ctxKey}`);
+      if (activeBtn) {
+        activeBtn.className = "ctx-pill px-3 py-1 rounded-full text-[12px] font-medium bg-black text-white btn-transition";
+      }
+      renderActivitiesGrid();
+    }
+
+    function renderActivitiesGrid() {
+      const grid = document.getElementById('activities-grid');
+      let list = activitiesByAge[currentAgeFilter] || [];
+      if (currentContextFilter !== 'todos') {
+        const filtered = list.filter(item => item.context === currentContextFilter);
+        if (filtered.length > 0) list = filtered;
+      }
+      grid.innerHTML = '';
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-[#f6f5f4] rounded-[12px] p-6 border border-black/[0.06] flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-block px-3 py-1 rounded-full text-[12px] font-medium" style="background-color: ${item.badgeBg}; color: ${item.badgeText};">
+                ${item.category}
+              </span>
+              <span class="text-[11px] font-medium text-[#615d59] bg-white px-2.5 py-0.5 rounded-full border border-black/[0.06]">
+                ${item.contextLabel}
+              </span>
+            </div>
+            <h3 class="text-[20px] font-bold tracking-[-0.2px] text-black mb-2.5 leading-[1.25]">
+              ${item.title}
+            </h3>
+            <p class="text-[15px] text-[#615d59] leading-[1.5] mb-5">
+              ${item.desc}
+            </p>
+          </div>
+          <div class="pt-4 border-t border-black/[0.08] flex items-center justify-between">
+            <span class="text-[12px] font-medium text-black/[0.6]">Desarrolla: ${item.skill}</span>
+            <button onclick="sendActivityToBoard('${item.title.replace(/'/g, "\\'")}', '${item.category}')" class="text-[13px] font-medium text-[#0075de] hover:underline">
+              + Al tablero
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function sendActivityToBoard(title, category) {
+      missions.unshift({
+        id: Date.now(),
+        title: title,
+        tag: category,
+        tagColor: "#ffb110",
+        status: "todo",
+        age: "Seleccionada"
+      });
+      renderKanban();
+      showToast(`"${title}" añadida a tu Cuaderno Semanal.`);
+    }
+
+    function filterGenerator(topic) {
+      setAgeFilter('6-8');
+      document.getElementById('edades').scrollIntoView({ behavior: 'smooth' });
+      showToast('Mostrando retos recomendados al aire libre.');
+    }
+
+    // --- NAVIGATION & MODAL HELPERS ---
+    function scrollToPlanner() {
+      document.getElementById('cuaderno-interactivo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openPactModal() {
+      const modal = document.getElementById('pact-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePactModal() {
+      const modal = document.getElementById('pact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmPact(e) {
+      if (e) e.preventDefault();
+      const emailInput = document.getElementById('lead-email-input');
+      const email = emailInput ? emailInput.value.trim() : '';
+      const pactText = "PACTO FAMILIAR SIN PANTALLAS — RAÍZ & PAPEL:\n1. Mesa sagrada: Comidas 100% libres de teléfonos y TV.\n2. Hora dorada al aire libre: 60 min diarios de parque o naturaleza.\n3. Sábados de oficio: Cocinar, reparar o crear con las manos.";
+      copyTextToClipboard(pactText);
+      if (emailInput) emailInput.value = '';
+      closePactModal();
+      showToast(`¡Enviado a ${email || 'tu correo'} y copiado para imprimir!`);
+    }
+
+    function copyTextToClipboard(text) {
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = text;
+      helper.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Silent fallback
+      }
+    }
+
+    // --- TOAST MESSAGE SYSTEM ---
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 200);
+      }, 3200);
+    }
+
+    // --- KITS MENSUALES DATA & LOGIC ---
+    const characterSvgs = {
+      nico: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#f6d5b8"/><path d="M14 8C15 6 17 6 18 8" stroke="#111111" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="16.5" r="1.3" fill="#111111"/><circle cx="19" cy="16.5" r="1.3" fill="#111111"/><path d="M14 20.2C15 21.3 17 21.3 18 20.2" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      lucas: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#f6d5b8"/><path d="M9 12L16 7L23 12" stroke="#f64932" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="17" r="1.3" fill="#111111"/><circle cx="19" cy="17" r="1.3" fill="#111111"/><circle cx="16" cy="20.5" r="1.6" fill="#f64932"/></svg>`,
+      mateo: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#f6d5b8"/><path d="M7 15C7 9.5 11 6 16 6C21 6 25 9.5 25 15" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/><circle cx="13" cy="16" r="1.3" fill="#111111"/><circle cx="19" cy="16" r="1.3" fill="#111111"/><path d="M13.5 20C14.5 21.5 17.5 21.5 18.5 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      sofia: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#e8b896"/><circle cx="8" cy="11" r="3" fill="#111111"/><circle cx="24" cy="11" r="3" fill="#111111"/><circle cx="13" cy="16.5" r="1.3" fill="#111111"/><circle cx="19" cy="16.5" r="1.3" fill="#111111"/><path d="M14 20.5Q16 22 18 20.5" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      elena: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#e8b896"/><path d="M8 14C10 9 22 9 24 14" stroke="#b18164" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="17" r="1.3" fill="#111111"/><circle cx="19" cy="17" r="1.3" fill="#111111"/><path d="M13.5 20.5C15 22 17 22 18.5 20.5" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      valeria: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#d9a37c"/><path d="M16 4V8M16 6C18 4 21 5 20 7" stroke="#0075de" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="16.5" r="1.3" fill="#111111"/><circle cx="19" cy="16.5" r="1.3" fill="#111111"/><path d="M13 20C14.5 21.8 17.5 21.8 19 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`
+    };
+
+    const kitsData = {
+      explorador: {
+        id: 'kit-explorador',
+        panelBg: '#ffb110',
+        isDarkText: true,
+        emotionTagline: '“El asombro de crear con sus propias manos”',
+        quoteText: '“Nico pasó dos horas seguidas prensando hojas del parque y olvidó por completo pedir caricaturas.”',
+        quoteAuthor: '— Laura, mamá de Nico (4 años)',
+        avatars: [
+          { svg: characterSvgs.nico, border: '#097fe8' },
+          { svg: characterSvgs.lucas, border: '#f64932' }
+        ],
+        floatingAvatar: { svg: characterSvgs.nico, border: '#097fe8' },
+        title: 'Kit Pequeño Botánico & Arcilla (3–5 años)',
+        desc: 'Diseñado para manos curiosas: incluye masa de arcilla natural secado al aire, prensa de madera para flores, lupa irrompible y tarjetas ilustradas sin texto.',
+        price: 29.00,
+        badge: '3 proyectos sensoriales',
+        items: [
+          'Prensa botánica de madera de pino con tornillos de mariposa',
+          '500g de arcilla blanca natural + rodillo de madera',
+          'Lupa de mano con aumento 3x y cordón de algodón',
+          '12 tarjetas ilustradas de búsqueda en el parque'
+        ]
+      },
+      artesano: {
+        id: 'kit-artesano',
+        panelBg: '#f64932',
+        isDarkText: false,
+        emotionTagline: '“El orgullo genuino de decir: ¡Yo mismo lo construí!”',
+        quoteText: '“Ver a Mateo usar un martillo de verdad y colgar su propio comedero de pájaros nos emocionó a todos.”',
+        quoteAuthor: '— Diego, papá de Mateo (7 años)',
+        avatars: [
+          { svg: characterSvgs.mateo, border: '#ffb110' },
+          { svg: characterSvgs.sofia, border: '#62aef0' }
+        ],
+        floatingAvatar: { svg: characterSvgs.mateo, border: '#ffb110' },
+        title: 'Kit Taller de Carpintería & Cuerda (6–8 años)',
+        desc: 'Herramientas reales adaptadas a su tamaño para medir, ensamblar y construir sus propios objetos funcionales de madera y cordel.',
+        price: 34.00,
+        badge: '3 proyectos de construcción',
+        items: [
+          'Martillo ligero de acero con mango ergonómico de fresno',
+          'Piezas pre-cortadas de pino para armar un comedero de aves',
+          'Cuerda de cáñamo + manual ilustrado de 8 nudos marineros',
+          'Lijas de grano fino, clavos de cabeza ancha y cinta métrica'
+        ]
+      },
+      maestro: {
+        id: 'kit-maestro',
+        panelBg: '#62aef0',
+        isDarkText: true,
+        emotionTagline: '“Calma, foco profundo y aventuras lejos del algoritmo”',
+        quoteText: '“Elena cosió su propia libreta de viaje y ahora sale a dibujar mapas del barrio con su brújula.”',
+        quoteAuthor: '— Mariana, mamá de Elena (10 años)',
+        avatars: [
+          { svg: characterSvgs.elena, border: '#f64932' },
+          { svg: characterSvgs.valeria, border: '#ffb110' }
+        ],
+        floatingAvatar: { svg: characterSvgs.elena, border: '#f64932' },
+        title: 'Kit Encuadernación & Cartografía (9–12 años)',
+        desc: 'Un estudio portátil para coser sus propios diarios de campo, dibujar mapas con brújula real y experimentar con tintas botánicas.',
+        price: 38.00,
+        badge: '3 proyectos de oficio',
+        items: [
+          'Pliegos de papel algodón 120g, punzón, aguja roma e hilo encerado',
+          'Brújula de bolsillo metálica y cuaderno de cartografía',
+          'Set de acuarelas minerales en pastilla y pincel de reserva',
+          'Guía de orientación solar y dibujo de perspectiva'
+        ]
+      }
+    };
+
+    let currentKitKey = 'explorador';
+    let currentPurchaseMode = 'subscription';
+
+    function setPurchaseMode(mode) {
+      currentPurchaseMode = mode;
+      const subBtn = document.getElementById('mode-btn-subscription');
+      const onceBtn = document.getElementById('mode-btn-once');
+
+      if (mode === 'subscription') {
+        subBtn.className = "px-3.5 py-2 rounded-[8px] text-[13px] font-semibold bg-black text-white transition-all flex items-center gap-2";
+        onceBtn.className = "px-3.5 py-2 rounded-[8px] text-[13px] font-medium text-black/[0.7] hover:text-black transition-all";
+      } else {
+        onceBtn.className = "px-3.5 py-2 rounded-[8px] text-[13px] font-semibold bg-black text-white transition-all";
+        subBtn.className = "px-3.5 py-2 rounded-[8px] text-[13px] font-medium text-black/[0.7] hover:text-black transition-all flex items-center gap-2";
+      }
+      selectKitTier(currentKitKey);
+    }
+
+    function selectKitTier(key) {
+      currentKitKey = key;
+      const kit = kitsData[key];
+      const panel = document.getElementById('kit-showcase-panel');
+      panel.style.backgroundColor = kit.panelBg;
+
+      const textColorClass = kit.isDarkText ? 'text-black' : 'text-white';
+      const subTextColorClass = kit.isDarkText ? 'text-black/[0.88]' : 'text-white/95';
+
+      document.querySelectorAll('.kit-tab').forEach(tab => {
+        tab.className = `kit-tab px-3.5 py-1.5 rounded-[6px] text-[13px] font-medium transition-all ${kit.isDarkText ? 'text-black/[0.7] hover:text-black' : 'text-white/80 hover:text-white'}`;
+      });
+      const activeTab = document.getElementById(`kit-tab-${key}`);
+      if (activeTab) {
+        activeTab.className = "kit-tab px-3.5 py-1.5 rounded-[6px] text-[13px] font-medium bg-white text-black transition-all";
+      }
+
+      // Render Character Marks Companion Row
+      const charsRow = document.getElementById('kit-characters-row');
+      charsRow.innerHTML = kit.avatars.map(av => `
+        <div class="character-mark w-10 h-10 rounded-full bg-white border-2 flex items-center justify-center" style="border-color: ${av.border};">
+          ${av.svg}
+        </div>
+      `).join('');
+
+      // Render Floating Character Mark on White Box
+      const floatingAv = document.getElementById('kit-floating-avatar');
+      floatingAv.style.borderColor = kit.floatingAvatar.border;
+      floatingAv.innerHTML = kit.floatingAvatar.svg;
+
+      const taglineEl = document.getElementById('kit-emotion-tagline');
+      taglineEl.textContent = kit.emotionTagline;
+      taglineEl.className = `text-[13px] font-semibold tracking-tight ${textColorClass}`;
+
+      const titleEl = document.getElementById('kit-title');
+      titleEl.textContent = kit.title;
+      titleEl.className = `text-[28px] sm:text-[36px] font-semibold leading-[1.15] tracking-[-0.02em] mb-3 ${textColorClass}`;
+
+      const descEl = document.getElementById('kit-desc');
+      descEl.textContent = kit.desc;
+      descEl.className = `text-[16px] leading-[1.5] mb-5 ${subTextColorClass}`;
+
+      document.getElementById('kit-quote-text').textContent = kit.quoteText;
+      document.getElementById('kit-quote-author').textContent = kit.quoteAuthor;
+
+      // Calculate price based on Subscription (-15%) vs One-time
+      const isSub = currentPurchaseMode === 'subscription';
+      const finalPrice = isSub ? (kit.price * 0.85) : kit.price;
+      document.getElementById('kit-price').textContent = `$${finalPrice.toFixed(2)}`;
+      document.getElementById('kit-price-label').textContent = isSub ? 'Suscripción mensual · Cancela cuando quieras' : 'Caja única · Sin renovación';
+      const origEl = document.getElementById('kit-original-price');
+      if (isSub) {
+        origEl.textContent = `$${kit.price.toFixed(2)}`;
+        origEl.classList.remove('hidden');
+      } else {
+        origEl.classList.add('hidden');
+      }
+
+      document.getElementById('kit-projects-badge').textContent = kit.badge;
+
+      const listEl = document.getElementById('kit-items-list');
+      listEl.innerHTML = kit.items.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#ffb110]/30 text-black flex items-center justify-center text-[11px] font-bold mt-0.5 shrink-0">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+    }
+
+    function addSelectedKitToCart() {
+      const kit = kitsData[currentKitKey];
+      const isSub = currentPurchaseMode === 'subscription';
+      const finalPrice = isSub ? Number((kit.price * 0.85).toFixed(2)) : kit.price;
+      const itemId = `${kit.id}-${currentPurchaseMode}`;
+      const typeLabel = isSub ? 'Suscripción Mensual (-15%)' : 'Caja Única';
+      addToCart(itemId, kit.title, finalPrice, typeLabel);
+    }
+
+    // --- STORE PRODUCTS DATA & LOGIC ---
+    const storeProducts = [
+      {
+        id: 'prod-1',
+        name: 'Bitácora de Campo en Papel Algodón',
+        category: 'papel',
+        categoryLabel: 'Papel',
+        tagBg: '#ffb110',
+        tagText: '#000000',
+        price: 14.00,
+        desc: '120 páginas sin líneas, costura plana y portada resistente al agua para dibujar hojas y anotar hallazgos.',
+        iconSvg: '<svg class="w-10 h-10 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+      },
+      {
+        id: 'prod-2',
+        name: 'Lupa de Latón y Cristal Óptico',
+        category: 'exploracion',
+        categoryLabel: 'Exploración',
+        tagBg: '#62aef0',
+        tagText: '#000000',
+        price: 18.50,
+        desc: 'Lente real de 60mm con aumento 5x para observar insectos, minerales y tejidos vegetales con nitidez.',
+        iconSvg: '<svg class="w-10 h-10 text-[#0075de]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+      },
+      {
+        id: 'prod-3',
+        name: 'Set de Tallado y Carpintería Inicial',
+        category: 'oficios',
+        categoryLabel: 'Oficios',
+        tagBg: '#f64932',
+        tagText: '#ffffff',
+        price: 26.00,
+        desc: 'Incluye serrucho de costilla infantil, prensas de madera, bloques de tilo blando y guantes anticorte.',
+        iconSvg: '<svg class="w-10 h-10 text-[#f64932]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+      },
+      {
+        id: 'prod-4',
+        name: 'Pack Imprimible: 50 Retos & Diplomas',
+        category: 'papel',
+        categoryLabel: 'Descarga PDF',
+        tagBg: '#02093a',
+        tagText: '#ffffff',
+        price: 9.00,
+        desc: 'Archivo listo para imprimir en casa con tableros semanales, insignias de habilidades y juegos de mesa recortables.',
+        iconSvg: '<svg class="w-10 h-10 text-[#02093a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+      }
+    ];
+
+    function filterStore(category) {
+      document.querySelectorAll('.store-filter-btn').forEach(btn => {
+        btn.className = "store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition";
+      });
+      const activeBtn = document.getElementById(`store-btn-${category}`);
+      if (activeBtn) {
+        activeBtn.className = "store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#0075de] text-white btn-transition";
+      }
+
+      const grid = document.getElementById('store-grid');
+      const filtered = category === 'todos' ? storeProducts : storeProducts.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map(prod => `
+        <div class="hairline-card p-5 flex flex-col justify-between">
+          <div>
+            <!-- Flat Illustrated Product Preview Box -->
+            <div class="h-36 rounded-[8px] bg-[#f6f5f4] border border-black/[0.05] flex items-center justify-center mb-4 relative">
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background-color: ${prod.tagBg}; color: ${prod.tagText};">
+                ${prod.categoryLabel}
+              </span>
+              ${prod.iconSvg}
+            </div>
+            <h3 class="text-[18px] font-bold tracking-[-0.2px] text-black mb-1.5 leading-[1.25]">
+              ${prod.name}
+            </h3>
+            <p class="text-[14px] text-[#615d59] leading-[1.45] mb-5">
+              ${prod.desc}
+            </p>
+          </div>
+          <div class="pt-3.5 border-t border-black/[0.06] flex items-center justify-between">
+            <span class="text-[18px] font-bold text-black">$${prod.price.toFixed(2)}</span>
+            <button onclick="addToCart('${prod.id}', '${prod.name.replace(/'/g, "\\'")}', ${prod.price}, '${prod.categoryLabel}')" class="bg-[#e6f3fe] hover:bg-[#0075de] text-[#0075de] hover:text-white text-[13px] font-medium px-3.5 py-2 rounded-[8px] btn-transition">
+              + Añadir
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- SHOPPING CART STATE & DRAWER ---
+    let cart = [];
+
+    function addToCart(id, name, price, type) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ id, name, price, type, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Añadido a la cesta: ${name}`);
+    }
+
+    function changeCartQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-total-price').textContent = `$${totalPrice.toFixed(2)}`;
+
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-[12px] p-6 border border-black/[0.08] text-center my-8">
+            <p class="text-[15px] font-medium text-black mb-1">Tu cesta está vacía</p>
+            <p class="text-[13px] text-[#615d59]">Explora los Kits del Mes o herramientas individuales para equipar tu hogar.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-white rounded-[12px] p-4 border border-black/[0.08] flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-medium text-[#0075de]">${item.type}</span>
+            <h4 class="text-[14px] font-semibold text-black leading-snug">${item.name}</h4>
+            <span class="text-[13px] text-[#615d59]">$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+          <div class="flex items-center gap-2 bg-[#f6f5f4] px-2 py-1 rounded-[8px] border border-black/[0.06]">
+            <button onclick="changeCartQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-black hover:bg-white rounded">−</button>
+            <span class="text-[13px] font-semibold w-4 text-center">${item.qty}</span>
+            <button onclick="changeCartQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center font-bold text-black hover:bg-white rounded">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      updateCartUI();
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) {
+        showToast('Añade al menos un kit o herramienta antes de confirmar.');
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      closeCartDrawer();
+      showToast('¡Pedido registrado! Te enviaremos los detalles de envío a tu correo.');
+    }
+
+    // Initialize on window load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKanban();
+      setAgeFilter('3-5');
+      selectKitTier('explorador');
+      filterStore('todos');
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
