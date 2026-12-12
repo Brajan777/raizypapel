@@ -19,7 +19,7 @@
 
   <style>
     :root {
-      --color-notion-blue: #0075de;
+      --color-forest-craft: #1a5c3e;
       --color-paper-warmth: #f6f5f4;
       --color-pure-white: #ffffff;
       --color-ink-black: #000000;
@@ -27,7 +27,7 @@
       --color-stone: #757575;
       --color-graphite: #615d59;
       --color-slate: #696969;
-      --color-sky-tint: #e6f3fe;
+      --color-sky-tint: #e8f3ed;
       --color-marigold: #ffb110;
       --color-coral: #f64932;
       --color-peach-pill: #f6d5b8;
@@ -245,7 +245,7 @@
         <button onclick="navigateToView('home')" id="nav-btn-home" class="nav-link text-[13.5px] font-semibold text-[#02093a] bg-white shadow-sm px-4 py-1.5 rounded-full btn-transition">Inicio</button>
         <button onclick="navigateToView('home', 'habilidades')" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Pilares</button>
         <button onclick="navigateToView('home', 'edades')" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Ideas por Edad</button>
-        <button onclick="navigateToView('kits')" id="nav-btn-kits" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Kits del Mes</button>
+        <button onclick="navigateToView('kits')" id="nav-btn-kits" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Kits por Etapa</button>
         <button onclick="navigateToView('tienda')" id="nav-btn-tienda" class="nav-link text-[13.5px] font-semibold text-[#02093a]/70 hover:text-[#02093a] hover:bg-white/60 px-4 py-1.5 rounded-full btn-transition">Tienda</button>
       </nav>
 
@@ -261,7 +261,7 @@
           <span id="cart-badge" class="px-1.5 py-0.2 rounded-full bg-[#f64932] text-white text-[11px] font-bold">0</span>
         </button>
 
-        <button onclick="openPactModal()" class="hidden sm:inline-flex bg-[#02093a] hover:bg-[#0075de] text-white text-[13.5px] font-semibold px-4 py-[7px] rounded-full btn-transition shadow-sm">
+        <button onclick="openPactModal()" class="hidden sm:inline-flex bg-[#02093a] hover:bg-[#1a5c3e] text-white text-[13.5px] font-semibold px-4 py-[7px] rounded-full btn-transition shadow-sm">
           Crear Pacto Familiar
         </button>
 
@@ -287,7 +287,7 @@
       <button onclick="navigateToView('home', 'habilidades'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-[8px] text-[15px] font-medium text-[#615d59] hover:bg-[#f6f5f4]">Cuatro Pilares</button>
       <button onclick="navigateToView('home', 'edades'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-[8px] text-[15px] font-medium text-[#615d59] hover:bg-[#f6f5f4]">Ideas por Edad</button>
       <div class="pt-2">
-        <button onclick="openPactModal(); closeMobileMenu();" class="w-full bg-[#0075de] text-white text-[14px] font-medium px-4 py-2.5 rounded-[8px]">
+        <button onclick="openPactModal(); closeMobileMenu();" class="w-full bg-[#1a5c3e] text-white text-[14px] font-medium px-4 py-2.5 rounded-[8px]">
           Crear Pacto Familiar (PDF)
         </button>
       </div>
@@ -360,7 +360,7 @@
         <div onclick="showToast('Valeria (9 años): Cultiva tomates cherry en el balcón.')" class="character-mark w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#62aef0] flex items-center justify-center" title="Valeria — Botánica">
           <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
             <circle cx="16" cy="17" r="9" fill="#d9a37c"/>
-            <path d="M16 4V8M16 6C18 4 21 5 20 7" stroke="#0075de" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 4V8M16 6C18 4 21 5 20 7" stroke="#1a5c3e" stroke-width="2" stroke-linecap="round"/>
             <circle cx="13" cy="16.5" r="1.3" fill="#111111"/>
             <circle cx="19" cy="16.5" r="1.3" fill="#111111"/>
             <path d="M13 20C14.5 21.8 17.5 21.8 19 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
@@ -410,7 +410,7 @@
 
       <!-- Hero CTA Button Pair -->
       <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
-        <button onclick="navigateToView('kits')" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
+        <button onclick="navigateToView('kits')" class="bg-[#1a5c3e] hover:bg-[#144830] text-white text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
           Explorar Kits por Etapa →
         </button>
         <button onclick="navigateToView('tienda')" class="bg-white hover:bg-white/90 border border-black/[0.12] text-black text-[15px] font-medium px-6 py-3 rounded-[8px] btn-transition">
@@ -429,7 +429,7 @@
               <span class="w-3 h-3 rounded-full bg-[#62aef0]"></span>
               <span class="ml-2 text-[12px] font-medium text-black/[0.6] tracking-[0.12px]">Guía para Padres / Cómo elegir juguetes Montessori sin pantallas</span>
             </div>
-            <span class="bg-[#e6f3fe] text-[#0075de] text-[12px] font-medium px-3 py-1 rounded-full">
+            <span class="bg-[#e8f3ed] text-[#1a5c3e] text-[12px] font-medium px-3 py-1 rounded-full">
               Orientación por etapa
             </span>
           </div>
@@ -446,7 +446,7 @@
                   ¿Qué juguete aporta más según la edad de tu hijo?
                 </h2>
               </div>
-              <button onclick="navigateToView('tienda')" class="text-[13px] font-semibold text-[#0075de] hover:underline whitespace-nowrap">
+              <button onclick="navigateToView('tienda')" class="text-[13px] font-semibold text-[#1a5c3e] hover:underline whitespace-nowrap">
                 Ver los 6 juguetes recomendados →
               </button>
             </div>
@@ -466,8 +466,8 @@
                 </div>
                 <div class="pt-3 border-t border-black/[0.08] space-y-1.5">
                   <div class="text-[11px] font-semibold uppercase tracking-wide text-[#615d59]">Recomendados para esta etapa:</div>
-                  <button onclick="openProductModal('wm-w10l095')" class="w-full text-left text-[13px] font-medium text-[#0075de] hover:underline block">→ Teléfono de Madera</button>
-                  <button onclick="openProductModal('wm-368-146a')" class="w-full text-left text-[13px] font-medium text-[#0075de] hover:underline block">→ Pista Laberinto de Pelotas</button>
+                  <button onclick="openProductModal('wm-w10l095')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Teléfono de Madera</button>
+                  <button onclick="openProductModal('wm-368-146a')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Pista Laberinto de Pelotas</button>
                 </div>
               </div>
 
@@ -484,8 +484,8 @@
                 </div>
                 <div class="pt-3 border-t border-black/[0.08] space-y-1.5">
                   <div class="text-[11px] font-semibold uppercase tracking-wide text-[#615d59]">Recomendados para esta etapa:</div>
-                  <button onclick="openProductModal('wm-w10b224')" class="w-full text-left text-[13px] font-medium text-[#0075de] hover:underline block">→ Mercadito de Madera</button>
-                  <button onclick="openProductModal('wm-w10c991b')" class="w-full text-left text-[13px] font-medium text-[#0075de] hover:underline block">→ Cocinita Premium 7 Funciones</button>
+                  <button onclick="openProductModal('wm-w10b224')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Mercadito de Madera</button>
+                  <button onclick="openProductModal('wm-w10c991b')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Cocinita Premium 7 Funciones</button>
                 </div>
               </div>
 
@@ -502,8 +502,8 @@
                 </div>
                 <div class="pt-3 border-t border-black/[0.08] space-y-1.5">
                   <div class="text-[11px] font-semibold uppercase tracking-wide text-[#615d59]">Recomendados para esta etapa:</div>
-                  <button onclick="openProductModal('wm-w12d588')" class="w-full text-left text-[13px] font-medium text-[#0075de] hover:underline block">→ Mesa Sensorial Montessori</button>
-                  <button onclick="openProductModal('wm-w04a694b')" class="w-full text-left text-[13px] font-medium text-[#0075de] hover:underline block">→ Set de 4 Vehículos de Madera</button>
+                  <button onclick="openProductModal('wm-w12d588')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Mesa Sensorial Montessori</button>
+                  <button onclick="openProductModal('wm-w04a694b')" class="w-full text-left text-[13px] font-medium text-[#1a5c3e] hover:underline block">→ Set de 4 Vehículos de Madera</button>
                 </div>
               </div>
             </div>
@@ -523,7 +523,7 @@
             Kits listos para abrir y crear.
           </h2>
         </div>
-        <button onclick="navigateToView('kits')" class="text-[14px] font-semibold text-[#0075de] hover:underline text-left md:text-right">
+        <button onclick="navigateToView('kits')" class="text-[14px] font-semibold text-[#1a5c3e] hover:underline text-left md:text-right">
           Comparar etapas y ver qué incluye →
         </button>
       </div>
@@ -559,7 +559,7 @@
             Favoritos de nuestra tienda.
           </h2>
         </div>
-        <button onclick="navigateToView('tienda')" class="text-[14px] font-semibold text-[#0075de] hover:underline text-left md:text-right">
+        <button onclick="navigateToView('tienda')" class="text-[14px] font-semibold text-[#1a5c3e] hover:underline text-left md:text-right">
           Explorar todo el catálogo →
         </button>
       </div>
@@ -575,7 +575,7 @@
           <span class="text-[#111111]"><strong>Envío en 24–48h</strong> en empaque 100% reciclado</span>
         </div>
         <div class="bg-white rounded-[10px] px-4 py-3 border border-black/[0.08] flex items-center gap-3 text-[13px]">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#0075de] shrink-0"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#1a5c3e] shrink-0"></span>
           <span class="text-[#111111]"><strong>Pago flexible</strong> por WhatsApp o tarjeta</span>
         </div>
         <div class="bg-white rounded-[10px] px-4 py-3 border border-black/[0.08] flex items-center gap-3 text-[13px]">
@@ -620,7 +620,7 @@
           <div class="bg-white rounded-[12px] p-4 sm:p-5 mockup-elevation border border-black/[0.08]">
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-black/[0.08]">
               <span class="font-semibold text-[14px] text-black">✨ Lo que cambia en casa al elegir Montessori</span>
-              <span class="text-[12px] px-2.5 py-0.5 rounded-full bg-[#e6f3fe] text-[#0075de] font-medium">Sin pantallas</span>
+              <span class="text-[12px] px-2.5 py-0.5 rounded-full bg-[#e8f3ed] text-[#1a5c3e] font-medium">Sin pantallas</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50">
@@ -736,7 +736,7 @@
           </div>
 
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por edad">
-            <button onclick="setAgeFilter('3-5')" id="age-btn-3-5" class="age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#0075de] text-white btn-transition">
+            <button onclick="setAgeFilter('3-5')" id="age-btn-3-5" class="age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#1a5c3e] text-white btn-transition">
               3 a 5 años
             </button>
             <button onclick="setAgeFilter('6-8')" id="age-btn-6-8" class="age-pill px-4 py-2 rounded-full text-[14px] font-medium bg-[#f6f5f4] text-black/[0.7] hover:text-black btn-transition">
@@ -789,7 +789,7 @@
             No necesitas mudarte al bosque. Basta con una caja de herramientas básicas, papel, lápices y la decisión de estar presentes.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3">
-            <button onclick="navigateToView('kits')" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-semibold px-6 py-3 rounded-[8px] btn-transition shadow-md">
+            <button onclick="navigateToView('kits')" class="bg-[#1a5c3e] hover:bg-[#144830] text-white text-[15px] font-semibold px-6 py-3 rounded-[8px] btn-transition shadow-md">
               Explorar Kits por Edad →
             </button>
             <button onclick="openPactModal()" class="bg-white/95 hover:bg-white text-[#02093a] text-[15px] font-semibold px-6 py-3 rounded-[8px] btn-transition shadow-md">
@@ -809,7 +809,7 @@
           <span>←</span>
           <span>Volver al inicio</span>
         </button>
-        <span class="text-[12px] font-medium text-[#615d59] hidden sm:inline">Raíz & Papel / Cajas Mensuales</span>
+        <span class="text-[12px] font-medium text-[#615d59] hidden sm:inline">Raíz & Papel / Kits por Etapa</span>
       </div>
 
       <section id="kits-mensuales" class="py-8 sm:py-12">
@@ -871,7 +871,7 @@
                     <span id="kit-price" class="text-[22px] font-bold text-black">Q220.00</span>
                   </div>
                 </div>
-                <button onclick="addSelectedKitToCart()" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium px-6 py-3.5 rounded-[8px] btn-transition">
+                <button onclick="addSelectedKitToCart()" class="bg-[#1a5c3e] hover:bg-[#144830] text-white text-[15px] font-medium px-6 py-3.5 rounded-[8px] btn-transition">
                   Añadir kit a la cesta →
                 </button>
               </div>
@@ -883,7 +883,7 @@
               <div class="bg-white rounded-[12px] p-6 sm:p-7 mockup-elevation border border-black/[0.08]">
                 <div class="flex items-center justify-between pb-4 mb-4 border-b border-black/[0.08]">
                   <span class="font-bold text-[15px] text-black">📦 ¿Qué incluye esta caja?</span>
-                  <span id="kit-projects-badge" class="px-2.5 py-0.5 rounded-full bg-[#e6f3fe] text-[#0075de] text-[12px] font-medium">3 proyectos completos</span>
+                  <span id="kit-projects-badge" class="px-2.5 py-0.5 rounded-full bg-[#e8f3ed] text-[#1a5c3e] text-[12px] font-medium">3 proyectos completos</span>
                 </div>
                 <div class="rounded-[10px] overflow-hidden border border-black/[0.08] mb-5 h-56 bg-[#fbfbfa]">
                   <img id="kit-preview-img" src="assets/kits/kit-semilla.jpg" alt="Contenido del kit Montessori" class="w-full h-full object-cover" />
@@ -912,7 +912,7 @@
             </div>
           </div>
           <div class="bg-white rounded-[12px] p-4 border border-black/[0.08] flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-[8px] bg-[#62aef0]/25 text-[#0075de] flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-[8px] bg-[#62aef0]/25 text-[#1a5c3e] flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
             <div>
@@ -948,7 +948,7 @@
             <details class="hairline-card p-5 group" open>
               <summary class="flex items-center justify-between cursor-pointer font-semibold text-[16px] text-black list-none">
                 <span>¿Cómo funciona la compra de un Kit y cuánto tarda el envío?</span>
-                <span class="text-[#0075de] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
+                <span class="text-[#1a5c3e] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
               </summary>
               <p class="text-[15px] text-[#615d59] leading-[1.55] mt-3 pt-3 border-t border-black/[0.06]">
                 Eliges el Kit según la edad de tu hijo y lo compras de forma individual, sin ataduras ni cobros recurrentes. Lo preparamos y enviamos en 24 a 48 horas con todos los materiales listos para usar.
@@ -958,7 +958,7 @@
             <details class="hairline-card p-5 group">
               <summary class="flex items-center justify-between cursor-pointer font-semibold text-[16px] text-black list-none">
                 <span>¿Son seguras las herramientas reales (martillos, serruchos, lupas) para niños?</span>
-                <span class="text-[#0075de] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
+                <span class="text-[#1a5c3e] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
               </summary>
               <p class="text-[15px] text-[#615d59] leading-[1.55] mt-3 pt-3 border-t border-black/[0.06]">
                 Sí. Seleccionamos herramientas ligeras con mangos ergonómicos para manos pequeñas y maderas blandas como pino o tilo. Cada caja indica claramente qué pasos fomentan la autonomía y en cuáles se sugiere acompañamiento adulto.
@@ -968,7 +968,7 @@
             <details class="hairline-card p-5 group">
               <summary class="flex items-center justify-between cursor-pointer font-semibold text-[16px] text-black list-none">
                 <span>¿Qué pasa si tengo dos hijos de edades distintas en casa?</span>
-                <span class="text-[#0075de] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
+                <span class="text-[#1a5c3e] text-[18px] font-bold group-open:rotate-45 transition-transform">+</span>
               </summary>
               <p class="text-[15px] text-[#615d59] leading-[1.55] mt-3 pt-3 border-t border-black/[0.06]">
                 Nuestros proyectos están pensados para fomentar la colaboración entre hermanos: mientras el mayor mide o ensambla, el menor lija, clasifica o pinta. También puedes añadir kits individuales para cada etapa en la misma cesta.
@@ -986,7 +986,7 @@
           <span>←</span>
           <span>Volver al inicio</span>
         </button>
-        <button onclick="navigateToView('kits')" class="text-[13px] font-medium text-[#0075de] hover:underline">
+        <button onclick="navigateToView('kits')" class="text-[13px] font-medium text-[#1a5c3e] hover:underline">
           Ver Kits por Etapa →
         </button>
       </div>
@@ -994,7 +994,7 @@
       <section id="tienda" class="py-8 sm:py-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-[#e6f3fe] text-[#0075de] text-[12px] font-medium mb-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#e8f3ed] text-[#1a5c3e] text-[12px] font-medium mb-3">
               Tienda de Herramientas y Papel
             </span>
             <h1 class="section-heading text-[38px] sm:text-[54px] font-semibold text-black">
@@ -1003,7 +1003,7 @@
           </div>
 
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar productos de tienda">
-            <button onclick="filterStore('todos')" id="store-btn-todos" class="store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#0075de] text-white btn-transition">
+            <button onclick="filterStore('todos')" id="store-btn-todos" class="store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#1a5c3e] text-white btn-transition">
               Todos
             </button>
             <button onclick="filterStore('madera')" id="store-btn-madera" class="store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition">
@@ -1077,7 +1077,7 @@
         </div>
         <div class="sm:col-span-7">
           <h3 id="pm-title" class="text-[22px] font-bold tracking-[-0.2px] text-black mb-1.5"></h3>
-          <div id="pm-price" class="text-[22px] font-bold text-[#0075de] mb-2"></div>
+          <div id="pm-price" class="text-[22px] font-bold text-[#1a5c3e] mb-2"></div>
           <p id="pm-desc" class="text-[14px] text-[#615d59] leading-[1.5]"></p>
         </div>
       </div>
@@ -1093,7 +1093,7 @@
           <span id="pm-qty" class="text-[14px] font-semibold w-6 text-center">1</span>
           <button onclick="changeModalQty(1)" class="w-7 h-7 flex items-center justify-center font-bold text-black hover:bg-white rounded">+</button>
         </div>
-        <button id="pm-add-btn" class="flex-1 bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium py-3 px-5 rounded-[8px] btn-transition">
+        <button id="pm-add-btn" class="flex-1 bg-[#1a5c3e] hover:bg-[#144830] text-white text-[15px] font-medium py-3 px-5 rounded-[8px] btn-transition">
           Añadir a la cesta
         </button>
       </div>
@@ -1115,13 +1115,13 @@
       </div>
 
       <!-- Free Shipping Progress Bar -->
-      <div id="shipping-progress-box" class="px-5 py-3 bg-[#e6f3fe]/70 border-b border-black/[0.06]">
+      <div id="shipping-progress-box" class="px-5 py-3 bg-[#e8f3ed]/70 border-b border-black/[0.06]">
         <div class="flex items-center justify-between text-[12px] font-medium text-[#02093a] mb-1.5">
           <span id="shipping-progress-text">Agrega Q350.00 para envío gratis</span>
           <span id="shipping-progress-pct">0%</span>
         </div>
         <div class="w-full h-1.5 bg-white rounded-full overflow-hidden border border-black/[0.06]">
-          <div id="shipping-progress-bar" class="h-full bg-[#0075de] transition-all duration-300" style="width: 0%"></div>
+          <div id="shipping-progress-bar" class="h-full bg-[#1a5c3e] transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
@@ -1132,7 +1132,7 @@
         <!-- Promo Code + Summary Footer -->
         <div class="p-5 bg-white border-t border-black/[0.08] space-y-3">
           <form onsubmit="applyCoupon(event)" class="flex gap-2">
-            <input id="coupon-input" type="text" placeholder="Código (ej. BIENVENIDA10)" class="flex-1 text-[13px] px-3 py-2 rounded-[8px] border border-black/[0.12] bg-[#f6f5f4]/60 focus:bg-white focus:outline-none focus:border-[#0075de]" />
+            <input id="coupon-input" type="text" placeholder="Código (ej. BIENVENIDA10)" class="flex-1 text-[13px] px-3 py-2 rounded-[8px] border border-black/[0.12] bg-[#f6f5f4]/60 focus:bg-white focus:outline-none focus:border-[#1a5c3e]" />
             <button type="submit" class="px-3.5 py-2 rounded-[8px] bg-[#f6f5f4] hover:bg-black/[0.08] text-[13px] font-medium text-black border border-black/[0.08] btn-transition">
               Aplicar
             </button>
@@ -1143,7 +1143,7 @@
               <span>Subtotal</span>
               <span id="cart-subtotal-price">$0.00</span>
             </div>
-            <div id="cart-discount-row" class="hidden flex justify-between text-[#0075de] font-medium">
+            <div id="cart-discount-row" class="hidden flex justify-between text-[#1a5c3e] font-medium">
               <span>Descuento (<span id="cart-coupon-label"></span>)</span>
               <span id="cart-discount-price">-$0.00</span>
             </div>
@@ -1157,7 +1157,7 @@
             </div>
           </div>
 
-          <button onclick="goToCheckoutStep()" class="w-full bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium py-3 rounded-[8px] btn-transition">
+          <button onclick="goToCheckoutStep()" class="w-full bg-[#1a5c3e] hover:bg-[#144830] text-white text-[15px] font-medium py-3 rounded-[8px] btn-transition">
             Continuar al envío →
           </button>
         </div>
@@ -1166,44 +1166,44 @@
       <!-- STEP 2: CHECKOUT FORM -->
       <div id="cart-step-checkout" class="hidden flex-1 flex flex-col overflow-hidden">
         <form id="checkout-form" onsubmit="submitOrder(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
-          <button type="button" onclick="backToCartStep()" class="text-[13px] font-medium text-[#0075de] hover:underline inline-flex items-center gap-1 mb-1">
+          <button type="button" onclick="backToCartStep()" class="text-[13px] font-medium text-[#1a5c3e] hover:underline inline-flex items-center gap-1 mb-1">
             ← Volver a la cesta
           </button>
 
           <div>
             <label for="co-name" class="block text-[12px] font-medium text-[#615d59] mb-1">Nombre completo *</label>
-            <input id="co-name" type="text" required placeholder="Ej. Laura Martínez" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#0075de]" />
+            <input id="co-name" type="text" required placeholder="Ej. Laura Martínez" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#1a5c3e]" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="co-email" class="block text-[12px] font-medium text-[#615d59] mb-1">Correo electrónico *</label>
-              <input id="co-email" type="email" required placeholder="laura@correo.com" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#0075de]" />
+              <input id="co-email" type="email" required placeholder="laura@correo.com" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#1a5c3e]" />
             </div>
             <div>
               <label for="co-phone" class="block text-[12px] font-medium text-[#615d59] mb-1">WhatsApp / Teléfono *</label>
-              <input id="co-phone" type="tel" required placeholder="+52 55 1234 5678" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#0075de]" />
+              <input id="co-phone" type="tel" required placeholder="+52 55 1234 5678" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#1a5c3e]" />
             </div>
           </div>
 
           <div>
             <label for="co-address" class="block text-[12px] font-medium text-[#615d59] mb-1">Dirección de entrega y ciudad *</label>
-            <input id="co-address" type="text" required placeholder="Calle, número, colonia/barrio, ciudad y CP" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#0075de]" />
+            <input id="co-address" type="text" required placeholder="Calle, número, colonia/barrio, ciudad y CP" class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#1a5c3e]" />
           </div>
 
           <div>
             <label for="co-notes" class="block text-[12px] font-medium text-[#615d59] mb-1">Nota (¿es para regalo o edad del niño?)</label>
-            <input id="co-notes" type="text" placeholder="Opcional: envolver para regalo, tarjeta dedicatoria..." class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#0075de]" />
+            <input id="co-notes" type="text" placeholder="Opcional: envolver para regalo, tarjeta dedicatoria..." class="w-full text-[14px] px-3 py-2.5 rounded-[8px] border border-black/[0.15] bg-white focus:outline-none focus:border-[#1a5c3e]" />
           </div>
 
           <div class="bg-white rounded-[10px] p-3.5 border border-black/[0.08] space-y-2">
             <div class="text-[12px] font-semibold text-black">Método de cierre</div>
             <label class="flex items-center gap-2.5 text-[13px] cursor-pointer">
-              <input type="radio" name="paymentMethod" value="whatsapp" checked class="accent-[#0075de]" />
+              <input type="radio" name="paymentMethod" value="whatsapp" checked class="accent-[#1a5c3e]" />
               <span><strong>WhatsApp directo</strong> (te enviamos link de pago o transferencia)</span>
             </label>
             <label class="flex items-center gap-2.5 text-[13px] cursor-pointer">
-              <input type="radio" name="paymentMethod" value="card" class="accent-[#0075de]" />
+              <input type="radio" name="paymentMethod" value="card" class="accent-[#1a5c3e]" />
               <span><strong>Pago en línea</strong> (tarjeta / pasarela configurada)</span>
             </label>
           </div>
@@ -1212,9 +1212,9 @@
         <div class="p-5 bg-white border-t border-black/[0.08]">
           <div class="flex items-center justify-between mb-3">
             <span class="text-[14px] text-[#615d59]">Total a pagar</span>
-            <span id="checkout-total-price" class="text-[20px] font-bold text-black">$0.00</span>
+            <span id="checkout-total-price" class="text-[20px] font-bold text-black">Q0.00</span>
           </div>
-          <button type="submit" form="checkout-form" class="w-full bg-[#0075de] hover:bg-[#0063bd] text-white text-[15px] font-medium py-3 rounded-[8px] btn-transition">
+          <button type="submit" form="checkout-form" class="w-full bg-[#1a5c3e] hover:bg-[#144830] text-white text-[15px] font-medium py-3 rounded-[8px] btn-transition">
             Confirmar pedido ahora
           </button>
         </div>
@@ -1223,7 +1223,7 @@
       <!-- STEP 3: ORDER CONFIRMATION -->
       <div id="cart-step-success" class="hidden flex-1 p-6 flex flex-col justify-center items-center text-center overflow-y-auto">
         <div class="w-14 h-14 rounded-full bg-[#ffb110]/25 text-black flex items-center justify-center text-[26px] mb-4">✓</div>
-        <span id="order-ref-badge" class="px-3 py-1 rounded-full bg-[#e6f3fe] text-[#0075de] text-[12px] font-semibold mb-2"></span>
+        <span id="order-ref-badge" class="px-3 py-1 rounded-full bg-[#e8f3ed] text-[#1a5c3e] text-[12px] font-semibold mb-2"></span>
         <h4 class="text-[22px] font-bold text-black mb-2">¡Pedido registrado!</h4>
         <p id="order-success-desc" class="text-[14px] text-[#615d59] leading-[1.5] mb-5"></p>
         <div id="order-summary-box" class="w-full bg-white rounded-[10px] p-4 border border-black/[0.08] text-left text-[13px] text-[#111111] mb-5 whitespace-pre-line"></div>
@@ -1231,7 +1231,7 @@
           <button onclick="copyLastOrderSummary()" class="w-full bg-[#f6f5f4] hover:bg-black/[0.08] text-black text-[14px] font-medium py-2.5 rounded-[8px] border border-black/[0.1] btn-transition">
             Copiar resumen del pedido
           </button>
-          <button onclick="resetAfterOrder()" class="w-full bg-[#0075de] hover:bg-[#0063bd] text-white text-[14px] font-medium py-2.5 rounded-[8px] btn-transition">
+          <button onclick="resetAfterOrder()" class="w-full bg-[#1a5c3e] hover:bg-[#144830] text-white text-[14px] font-medium py-2.5 rounded-[8px] btn-transition">
             Seguir explorando la tienda
           </button>
         </div>
@@ -1256,15 +1256,15 @@
 
       <div class="space-y-2.5 mb-5">
         <label class="flex items-start gap-3 p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50 cursor-pointer">
-          <input type="checkbox" checked class="mt-1 accent-[#0075de]" />
+          <input type="checkbox" checked class="mt-1 accent-[#1a5c3e]" />
           <span class="text-[14px] text-black"><strong>Mesa sagrada:</strong> Desayunos, comidas y cenas 100% libres de teléfonos y televisión.</span>
         </label>
         <label class="flex items-start gap-3 p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50 cursor-pointer">
-          <input type="checkbox" checked class="mt-1 accent-[#0075de]" />
+          <input type="checkbox" checked class="mt-1 accent-[#1a5c3e]" />
           <span class="text-[14px] text-black"><strong>Hora dorada al aire libre:</strong> Al menos 60 minutos diarios de parque, jardín o caminata.</span>
         </label>
         <label class="flex items-start gap-3 p-3 rounded-[8px] border border-black/[0.08] bg-[#f6f5f4]/50 cursor-pointer">
-          <input type="checkbox" checked class="mt-1 accent-[#0075de]" />
+          <input type="checkbox" checked class="mt-1 accent-[#1a5c3e]" />
           <span class="text-[14px] text-black"><strong>Sábados de oficio:</strong> Cocinar juntos, reparar algo en casa o hacer manualidades sin prisa.</span>
         </label>
       </div>
@@ -1277,14 +1277,14 @@
             type="email"
             required
             placeholder="tu.correo@familia.com"
-            class="w-full text-[14px] px-3.5 py-2.5 rounded-[8px] border border-black/[0.15] bg-[#f6f5f4]/50 focus:bg-white focus:outline-none focus:border-[#0075de]"
+            class="w-full text-[14px] px-3.5 py-2.5 rounded-[8px] border border-black/[0.15] bg-[#f6f5f4]/50 focus:bg-white focus:outline-none focus:border-[#1a5c3e]"
           />
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
           <button type="button" onclick="closePactModal()" class="px-4 py-2 rounded-[8px] text-[14px] font-medium text-black/[0.7] hover:bg-[#f6f5f4] btn-transition">
             Cerrar
           </button>
-          <button type="submit" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[14px] font-medium px-5 py-2.5 rounded-[8px] btn-transition">
+          <button type="submit" class="bg-[#1a5c3e] hover:bg-[#144830] text-white text-[14px] font-medium px-5 py-2.5 rounded-[8px] btn-transition">
             Recibir PDF y copiar pacto
           </button>
         </div>
@@ -1514,7 +1514,7 @@
       mateo: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#f6d5b8"/><path d="M7 15C7 9.5 11 6 16 6C21 6 25 9.5 25 15" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/><circle cx="13" cy="16" r="1.3" fill="#111111"/><circle cx="19" cy="16" r="1.3" fill="#111111"/><path d="M13.5 20C14.5 21.5 17.5 21.5 18.5 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`,
       sofia: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#e8b896"/><circle cx="8" cy="11" r="3" fill="#111111"/><circle cx="24" cy="11" r="3" fill="#111111"/><circle cx="13" cy="16.5" r="1.3" fill="#111111"/><circle cx="19" cy="16.5" r="1.3" fill="#111111"/><path d="M14 20.5Q16 22 18 20.5" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`,
       elena: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#e8b896"/><path d="M8 14C10 9 22 9 24 14" stroke="#b18164" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="17" r="1.3" fill="#111111"/><circle cx="19" cy="17" r="1.3" fill="#111111"/><path d="M13.5 20.5C15 22 17 22 18.5 20.5" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`,
-      valeria: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#d9a37c"/><path d="M16 4V8M16 6C18 4 21 5 20 7" stroke="#0075de" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="16.5" r="1.3" fill="#111111"/><circle cx="19" cy="16.5" r="1.3" fill="#111111"/><path d="M13 20C14.5 21.8 17.5 21.8 19 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`
+      valeria: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" fill="#d9a37c"/><path d="M16 4V8M16 6C18 4 21 5 20 7" stroke="#1a5c3e" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="16.5" r="1.3" fill="#111111"/><circle cx="19" cy="16.5" r="1.3" fill="#111111"/><path d="M13 20C14.5 21.8 17.5 21.8 19 20" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/></svg>`
     };
 
     const kitsData = {
@@ -1702,7 +1702,7 @@
               </p>
 
               <ul class="bg-white/90 rounded-[10px] p-3.5 mb-5 space-y-1.5 text-[13px] text-[#111111] border border-black/[0.06]">
-                ${kit.items.slice(0, 2).map(it => `<li class="flex items-start gap-2"><span class="text-[#0075de] font-bold">✓</span><span>${escapeHtml(it)}</span></li>`).join('')}
+                ${kit.items.slice(0, 2).map(it => `<li class="flex items-start gap-2"><span class="text-[#1a5c3e] font-bold">✓</span><span>${escapeHtml(it)}</span></li>`).join('')}
                 <li class="text-[12px] text-[#615d59] font-medium pl-5">+ 2 materiales más dentro de la caja</li>
               </ul>
             </div>
@@ -1715,11 +1715,11 @@
                     <span class="text-[22px] font-bold text-black">${STORE_CONFIG.currencySymbol}${kit.price.toFixed(2)}</span>
                   </div>
                 </div>
-                <button onclick="openKitDetail('${s.key}')" class="text-[12px] font-semibold text-[#0075de] hover:underline">
+                <button onclick="openKitDetail('${s.key}')" class="text-[12px] font-semibold text-[#1a5c3e] hover:underline">
                   Ver detalle →
                 </button>
               </div>
-              <button onclick="quickAddKitFromHome('${s.key}')" class="w-full bg-[#0075de] hover:bg-[#0063bd] text-white text-[14px] font-medium py-2.5 rounded-[8px] btn-transition">
+              <button onclick="quickAddKitFromHome('${s.key}')" class="w-full bg-[#1a5c3e] hover:bg-[#144830] text-white text-[14px] font-medium py-2.5 rounded-[8px] btn-transition">
                 Comprar kit →
               </button>
             </div>
@@ -1926,11 +1926,11 @@
               ${mediaHtml}
               ${galleryControlsHtml}
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] font-medium text-[#0075de] mb-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#0075de]"></span>
+            <div class="flex items-center gap-1.5 text-[11px] font-medium text-[#1a5c3e] mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#1a5c3e]"></span>
               <span>${isDigital ? 'Descarga inmediata' : 'En stock · Envío hoy'}</span>
             </div>
-            <h3 onclick="openProductModal('${prod.id}')" class="text-[17px] font-bold tracking-[-0.2px] text-black mb-1.5 leading-[1.25] cursor-pointer hover:text-[#0075de] transition-colors">
+            <h3 onclick="openProductModal('${prod.id}')" class="text-[17px] font-bold tracking-[-0.2px] text-black mb-1.5 leading-[1.25] cursor-pointer hover:text-[#1a5c3e] transition-colors">
               ${escapeHtml(prod.name)}
             </h3>
             <p class="text-[13.5px] text-[#615d59] leading-[1.45] mb-5">
@@ -1946,10 +1946,10 @@
               <span class="block text-[11px] text-[#757575]">${escapeHtml(prod.age)}</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="addToCart('${prod.id}', '${escapeHtml(prod.name)}', ${prod.price}, '${escapeHtml(prod.categoryLabel)}', 1)" class="bg-[#e6f3fe] hover:bg-[#d5ebfd] text-[#0075de] text-[12px] font-medium px-3 py-2 rounded-[8px] btn-transition">
+              <button onclick="addToCart('${prod.id}', '${escapeHtml(prod.name)}', ${prod.price}, '${escapeHtml(prod.categoryLabel)}', 1)" class="bg-[#e8f3ed] hover:bg-[#d7ebdf] text-[#1a5c3e] text-[12px] font-medium px-3 py-2 rounded-[8px] btn-transition">
                 + Cesta
               </button>
-              <button onclick="buyNowProduct('${prod.id}', '${escapeHtml(prod.name)}', ${prod.price}, '${escapeHtml(prod.categoryLabel)}')" class="bg-[#0075de] hover:bg-[#0063bd] text-white text-[12px] font-medium px-3 py-2 rounded-[8px] btn-transition">
+              <button onclick="buyNowProduct('${prod.id}', '${escapeHtml(prod.name)}', ${prod.price}, '${escapeHtml(prod.categoryLabel)}')" class="bg-[#1a5c3e] hover:bg-[#144830] text-white text-[12px] font-medium px-3 py-2 rounded-[8px] btn-transition">
                 Comprar
               </button>
             </div>
@@ -1970,7 +1970,7 @@
         btn.className = "store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-black/[0.08] text-black/[0.7] hover:text-black btn-transition";
       });
       const activeBtn = document.getElementById(`store-btn-${category}`);
-      if (activeBtn) activeBtn.className = "store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#0075de] text-white btn-transition";
+      if (activeBtn) activeBtn.className = "store-filter-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#1a5c3e] text-white btn-transition";
 
       const grid = document.getElementById('store-grid');
       const filtered = category === 'todos' ? storeProducts : storeProducts.filter(p => p.category === category);
@@ -2009,7 +2009,7 @@
 
       thumbs.innerHTML = hasMulti
         ? modalImages.map((src, i) => `
-            <button type="button" onclick="setModalImage(${i})" class="w-14 h-14 rounded-[8px] border-2 overflow-hidden bg-white shrink-0 transition-all ${i === modalImageIdx ? 'border-[#0075de]' : 'border-black/[0.08] opacity-70 hover:opacity-100'}">
+            <button type="button" onclick="setModalImage(${i})" class="w-14 h-14 rounded-[8px] border-2 overflow-hidden bg-white shrink-0 transition-all ${i === modalImageIdx ? 'border-[#1a5c3e]' : 'border-black/[0.08] opacity-70 hover:opacity-100'}">
               <img src="${src}" alt="Miniatura ${i + 1}" class="w-full h-full object-contain p-1" />
             </button>
           `).join('')
@@ -2220,8 +2220,8 @@
         container.innerHTML = `
           <div class="bg-white rounded-[12px] p-6 border border-black/[0.08] text-center my-8">
             <p class="text-[15px] font-medium text-black mb-1">Tu cesta está vacía</p>
-            <p class="text-[13px] text-[#615d59] mb-4">Explora los Kits del Mes o herramientas individuales para equipar tu hogar.</p>
-            <button onclick="closeCartDrawer(); navigateToView('tienda');" class="bg-[#e6f3fe] text-[#0075de] text-[13px] font-medium px-4 py-2 rounded-[8px]">
+            <p class="text-[13px] text-[#615d59] mb-4">Explora los Kits por Etapa o herramientas individuales para equipar tu hogar.</p>
+            <button onclick="closeCartDrawer(); navigateToView('tienda');" class="bg-[#e8f3ed] text-[#1a5c3e] text-[13px] font-medium px-4 py-2 rounded-[8px]">
               Ir a la tienda →
             </button>
           </div>
@@ -2232,7 +2232,7 @@
       container.innerHTML = cart.map(item => `
         <div class="bg-white rounded-[12px] p-4 border border-black/[0.08] flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <span class="text-[11px] font-medium text-[#0075de] block">${escapeHtml(item.type)}</span>
+            <span class="text-[11px] font-medium text-[#1a5c3e] block">${escapeHtml(item.type)}</span>
             <h4 class="text-[14px] font-semibold text-black leading-snug truncate">${escapeHtml(item.name)}</h4>
             <div class="flex items-center gap-2 mt-1">
               <span class="text-[13px] text-[#615d59]">${STORE_CONFIG.currencySymbol}${(item.price * item.qty).toFixed(2)}</span>
