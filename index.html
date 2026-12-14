@@ -1090,10 +1090,10 @@
               ● Club Raíz &amp; Papel por WhatsApp
             </span>
             <h4 class="text-[17px] sm:text-[18px] font-bold text-[#02093a] leading-snug">
-              Recibe 1 idea semanal sin pantallas, avisos de nuevos kits y 10% dto.
+              Comunidad cero pantallas, eventos en todo el país y 10% dto.
             </h4>
             <p class="text-[13px] text-[#615d59]">
-              Déjanos tu WhatsApp y la edad de tu peque para enviarte el cupón <strong>BIENVENIDA10</strong> y asesoría directa.
+              Déjanos tu WhatsApp y la edad de tu peque para recibir ideas semanales, avisos de <strong>encuentros y talleres presenciales en diferentes lugares del país</strong> para conocer nuevas familias con la misma filosofía, y tu cupón <strong>BIENVENIDA10</strong>.
             </p>
           </div>
         </div>
@@ -2653,7 +2653,7 @@
         localStorage.setItem('raizypapel_wa_leads', JSON.stringify(leads));
       } catch { /* silent */ }
 
-      const msg = `Hola Raíz & Papel 👋 Quiero unirme al Club por WhatsApp para recibir ideas semanales sin pantallas, avisos de kits y mi cupón BIENVENIDA10 (-10%).\n• Etapa de mi peque: ${age} años\n• Mi WhatsApp: ${phone}`;
+      const msg = `Hola Raíz & Papel 👋 Quiero unirme al Club por WhatsApp para enterarme de eventos y encuentros presenciales en el país con la comunidad cero pantallas, recibir ideas semanales y activar mi cupón BIENVENIDA10 (-10%).\n• Etapa de mi peque: ${age} años\n• Mi WhatsApp: ${phone}`;
       const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       if (phoneInput) phoneInput.value = '';
