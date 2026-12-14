@@ -876,9 +876,8 @@
                   <span class="font-bold text-[15px] text-black">📦 ¿Qué incluye esta caja?</span>
                   <span id="kit-projects-badge" class="px-2.5 py-0.5 rounded-full bg-[#e8f3ed] text-[#1a5c3e] text-[12px] font-medium">3 proyectos completos</span>
                 </div>
-                <div class="rounded-[10px] overflow-hidden border border-black/[0.08] mb-5 h-56 bg-[#fbfbfa] relative">
+                <div class="rounded-[10px] overflow-hidden border border-black/[0.08] mb-5 h-56 bg-[#fbfbfa]">
                   <img id="kit-preview-img" src="assets/kits/kit-semilla.jpg" alt="Contenido del kit Montessori" class="w-full h-full object-cover" />
-                  <img id="kit-full-mascot" src="assets/characters/full/erizo.png" alt="Personaje guía del kit" class="absolute bottom-1.5 right-2 h-24 sm:h-28 w-auto object-contain drop-shadow-md pointer-events-none" />
                 </div>
                 <ul id="kit-items-list" class="space-y-3 text-[14px] text-[#111111] mb-6"></ul>
                 <div class="p-3.5 rounded-[8px] bg-[#f6f5f4] border border-black/[0.06] flex items-center justify-between text-[13px]">
@@ -1647,11 +1646,6 @@
         kitImgEl.src = kit.image;
         kitImgEl.alt = kit.title;
       }
-      const kitFullMascotEl = document.getElementById('kit-full-mascot');
-      if (kitFullMascotEl && kit.fullMascot) {
-        kitFullMascotEl.src = kit.fullMascot;
-        kitFullMascotEl.alt = kit.fullMascotAlt || kit.title;
-      }
       document.getElementById('kit-items-list').innerHTML = kit.items.map(item => `
         <li class="flex items-start gap-2.5">
           <span class="w-5 h-5 rounded-full bg-[#ffb110]/30 text-black flex items-center justify-center text-[11px] font-bold mt-0.5 shrink-0">✓</span>
@@ -1713,9 +1707,8 @@
                 </h3>
               </div>
 
-              <div onclick="openKitDetail('${s.key}')" class="rounded-[10px] overflow-hidden border border-black/[0.08] mb-4 h-44 bg-white cursor-pointer group relative">
+              <div onclick="openKitDetail('${s.key}')" class="rounded-[10px] overflow-hidden border border-black/[0.08] mb-4 h-44 bg-white cursor-pointer group">
                 <img src="${kit.image}" alt="${escapeHtml(kit.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                <img src="${kit.fullMascot}" alt="${escapeHtml(kit.fullMascotAlt || '')}" loading="lazy" class="absolute bottom-1 right-2 h-24 w-auto object-contain drop-shadow-md pointer-events-none transition-transform group-hover:scale-105" />
               </div>
 
               <p class="text-[14px] leading-[1.45] mb-4 ${subTextClass}">
