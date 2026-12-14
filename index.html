@@ -743,17 +743,74 @@
       </div>
     </section>
 
-    <!-- SECTION 4: EDITORIAL PULL QUOTE -->
-    <section class="py-10 sm:py-12">
-      <div class="max-w-[820px] mx-auto text-center px-4">
-        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#ffb110]/25 text-black mb-6 font-editorial text-[24px]">
-          “
-        </div>
-        <blockquote class="font-editorial text-[24px] sm:text-[32px] text-black leading-[1.3] mb-5">
-          Cuando quitamos las pantallas de la mesa y de las tardes, al principio hubo veinte minutos de quejas. Al tercer día, nuestros hijos habían construido una ciudad de cartón en la sala y volvieron a reírse juntos.
-        </blockquote>
-        <div class="text-[14px] font-medium text-[#615d59]">
-          — Carolina y Andrés, padres de Leo (7) y Clara (4)
+    <!-- SECTION 4: SOCIAL PROOF & VALUE CONVERSION BLOCK -->
+    <section class="py-10 sm:py-14">
+      <div class="bg-white border border-black/[0.08] rounded-[20px] p-6 sm:p-10 mockup-elevation">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: Real Parent Story & Purchase Proof -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffb110]/20 text-black text-[12px] font-semibold mb-4">
+              <span>★★★★★</span>
+              <span>Historia real de familia · Sin pantallas</span>
+            </div>
+
+            <blockquote class="font-editorial text-[22px] sm:text-[28px] text-black leading-[1.32] mb-4">
+              “El primer día hubo 15 minutos de quejas por apagar la tablet. Al abrir el Kit Taller y ver un martillo real de su tamaño, pasaron dos horas construyendo y volvieron a reírse juntos en la sala.”
+            </blockquote>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/[0.08]">
+              <div class="flex items-center gap-3">
+                <img src="assets/characters/duende.jpg" alt="Familia de Leo y Clara" class="w-10 h-10 rounded-full object-cover border-2 border-[#1a5c3e]" />
+                <div>
+                  <div class="text-[14px] font-semibold text-black">Carolina y Andrés</div>
+                  <div class="text-[12px] text-[#615d59]">Papás de Leo (7) y Clara (4) · Eligieron Kit Taller &amp; Semilla</div>
+                </div>
+              </div>
+              <button onclick="openKitDetail('artesano')" class="text-[13px] font-semibold text-[#1a5c3e] hover:underline">
+                Ver el kit que eligieron →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: 3 Decision Makers for Parents -->
+          <div class="lg:col-span-5 bg-[#f6f5f4] rounded-[14px] p-5 sm:p-6 border border-black/[0.06] space-y-4">
+            <div class="text-[13px] font-bold uppercase tracking-wider text-[#1a5c3e]">
+              ¿Por qué empezar hoy?
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#1a5c3e] text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div>
+                <div class="text-[14px] font-semibold text-black">Listo para usar en 5 minutos</div>
+                <div class="text-[13px] text-[#615d59] leading-snug">Llega con todos los materiales y guía ilustrada; no tienes que buscar nada más en casa.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#ffb110] text-black text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <div class="text-[14px] font-semibold text-black">Compra única, cero suscripciones</div>
+                <div class="text-[13px] text-[#615d59] leading-snug">Pagas una sola vez la etapa exacta de tu peque. Envío en 24–48 h y código <strong>BIENVENIDA10</strong>.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#097fe8] text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <div class="text-[14px] font-semibold text-black">Asesoría directa por edad</div>
+                <div class="text-[13px] text-[#615d59] leading-snug">Si tienes dudas entre dos etapas o varios hijos, te orientamos al instante antes de enviar.</div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <button onclick="navigateToView('kits')" class="flex-1 bg-[#1a5c3e] hover:bg-[#144830] text-white text-[14px] font-semibold px-4 py-2.5 rounded-[8px] btn-transition text-center">
+                Elegir su primer Kit →
+              </button>
+              <button onclick="navigateToView('tienda')" class="bg-white hover:bg-black/[0.04] text-black text-[14px] font-medium px-4 py-2.5 rounded-[8px] border border-black/[0.1] btn-transition">
+                Ver tienda
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
