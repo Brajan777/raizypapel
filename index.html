@@ -220,7 +220,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-200 translate-y-2 opacity-0" role="status" aria-live="polite">
+  <div id="toast-notification" class="fixed bottom-20 right-5 z-50 hidden transform transition-all duration-200 translate-y-2 opacity-0" role="status" aria-live="polite">
     <div class="bg-[#02093a] text-white px-4 py-3 rounded-[12px] flex items-center gap-3 text-[14px] font-medium border border-black/10 mockup-elevation max-w-[360px]">
       <span class="w-2.5 h-2.5 rounded-full bg-[#ffb110] shrink-0"></span>
       <span id="toast-message">Acción guardada en tu cuaderno familiar.</span>
@@ -1077,31 +1077,80 @@
 
   </main>
 
-  <!-- Editorial Midnight Ink Footer -->
-  <footer class="bg-[#02093a] text-[#fffaf0] border-t border-white/10 py-10 mt-14">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-[14px]">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-[12px] overflow-hidden bg-[#f6f2ea] border border-white/15 shadow-sm shrink-0">
-            <img src="Raizypapel_logo.jpeg" alt="Logo Raíz & Papel®" class="w-full h-full object-cover scale-125" />
-          </div>
+  <!-- Coherent Editorial Footer (matches top navigation bar) + WhatsApp Remarketing Club -->
+  <footer class="bg-white/95 backdrop-blur-md text-[#02093a] border-t border-[#02093a]/[0.08] py-10 mt-14">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8">
+
+      <!-- WhatsApp Remarketing Opt-in Strip -->
+      <div class="bg-[#f6f2ea] border border-[#02093a]/[0.08] rounded-[16px] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-3.5 max-w-[540px]">
+          <img src="assets/characters/full/erizo.png" alt="Erizo Club WhatsApp" loading="lazy" class="h-14 w-auto object-contain shrink-0 hidden sm:block" />
           <div>
-            <span class="font-bold text-[16px] text-white block leading-tight">Raíz & Papel®</span>
-            <span class="text-[12px] font-medium text-white/65">Juegos y juguetes Montessori · Infancias reales</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#25D366]/15 text-[#137939] text-[11px] font-bold mb-1">
+              ● Club Raíz &amp; Papel por WhatsApp
+            </span>
+            <h4 class="text-[17px] sm:text-[18px] font-bold text-[#02093a] leading-snug">
+              Recibe 1 idea semanal sin pantallas, avisos de nuevos kits y 10% dto.
+            </h4>
+            <p class="text-[13px] text-[#615d59]">
+              Déjanos tu WhatsApp y la edad de tu peque para enviarte el cupón <strong>BIENVENIDA10</strong> y asesoría directa.
+            </p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7 font-medium text-white/75">
-          <button onclick="navigateToView('home')" class="hover:text-[#ffb110] transition-colors">Inicio</button>
-          <button onclick="navigateToView('home', 'habilidades')" class="hover:text-[#ffb110] transition-colors">Pilares</button>
-          <button onclick="navigateToView('kits')" class="hover:text-[#ffb110] transition-colors">Kits por Etapa</button>
-          <button onclick="navigateToView('tienda')" class="hover:text-[#ffb110] transition-colors">Tienda</button>
-          <button onclick="openCartDrawer()" class="bg-[#ffb110] hover:bg-[#ffc947] text-[#02093a] font-semibold px-4 py-1.5 rounded-full transition-colors shadow-sm">Cesta</button>
+
+        <form onsubmit="submitWhatsAppClub(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input id="wa-club-phone" type="tel" required placeholder="Tu WhatsApp (+502 ...)" class="text-[13.5px] px-3.5 py-2.5 rounded-full border border-[#02093a]/15 bg-white text-[#02093a] focus:outline-none focus:border-[#1a5c3e] sm:w-48" />
+          <select id="wa-club-age" class="text-[13.5px] px-3.5 py-2.5 rounded-full border border-[#02093a]/15 bg-white text-[#02093a] focus:outline-none focus:border-[#1a5c3e]">
+            <option value="3–5">3–5 años (Semilla)</option>
+            <option value="6–8">6–8 años (Taller)</option>
+            <option value="9–12">9–12 años (Oficio)</option>
+          </select>
+          <button type="submit" class="inline-flex items-center justify-center gap-2 bg-[#1a5c3e] hover:bg-[#144830] text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-full btn-transition shadow-sm shrink-0">
+            <span>Unirme por WhatsApp →</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Bottom Bar (coherent with Sticky Header) -->
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-5 text-[14px]">
+        <!-- Brand Mark (same as header) -->
+        <button onclick="navigateToView('home')" class="flex items-center gap-2.5 group text-left shrink-0">
+          <div class="w-10 h-10 rounded-[12px] overflow-hidden bg-[#f6f2ea] border border-[#02093a]/10 shadow-sm shrink-0">
+            <img src="Raizypapel_logo.jpeg" alt="Logo Raíz & Papel®" class="w-full h-full object-cover scale-125 group-hover:scale-[1.32] transition-transform" />
+          </div>
+          <div class="leading-tight">
+            <span class="font-bold text-[16px] tracking-tight text-[#02093a] block">Raíz &amp; Papel®</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#b18164] block">Juegos Montessori</span>
+          </div>
+        </button>
+
+        <!-- Centered Nav Links Pill (same 5 links as header) -->
+        <nav class="flex flex-wrap items-center justify-center gap-1 bg-[#02093a]/[0.04] p-1 rounded-full border border-[#02093a]/[0.06]" aria-label="Navegación pie de página">
+          <button onclick="navigateToView('home')" class="text-[13px] font-semibold text-[#02093a]/75 hover:text-[#02093a] hover:bg-white px-3.5 py-1.5 rounded-full btn-transition">Inicio</button>
+          <button onclick="navigateToView('home', 'habilidades')" class="text-[13px] font-semibold text-[#02093a]/75 hover:text-[#02093a] hover:bg-white px-3.5 py-1.5 rounded-full btn-transition">Pilares</button>
+          <button onclick="navigateToView('home', 'edades')" class="text-[13px] font-semibold text-[#02093a]/75 hover:text-[#02093a] hover:bg-white px-3.5 py-1.5 rounded-full btn-transition">Ideas por Edad</button>
+          <button onclick="navigateToView('kits')" class="text-[13px] font-semibold text-[#02093a]/75 hover:text-[#02093a] hover:bg-white px-3.5 py-1.5 rounded-full btn-transition">Kits por Etapa</button>
+          <button onclick="navigateToView('tienda')" class="text-[13px] font-semibold text-[#02093a]/75 hover:text-[#02093a] hover:bg-white px-3.5 py-1.5 rounded-full btn-transition">Tienda</button>
+        </nav>
+
+        <!-- Right Action Buttons (coherent with header + WhatsApp) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="openCartDrawer()" class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#02093a] bg-white hover:bg-[#f6f5f4] px-3.5 py-2 rounded-full btn-transition border border-[#02093a]/10 shadow-sm">
+            <span>Cesta</span>
+          </button>
+          <button onclick="openPactModal()" class="inline-flex items-center text-[13px] font-semibold bg-[#02093a] hover:bg-[#1a5c3e] text-white px-4 py-2 rounded-full btn-transition shadow-sm">
+            Crear Pacto Familiar
+          </button>
+          <button onclick="openWhatsAppConcierge()" class="inline-flex items-center gap-1.5 text-[13px] font-semibold bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-2 rounded-full btn-transition shadow-sm">
+            <span>WhatsApp</span>
+          </button>
         </div>
       </div>
-      <div class="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-medium text-white/55 text-center sm:text-left">
-        <span>© 2026 Raíz & Papel® · Marca Registrada. Todos los derechos reservados.</span>
+
+      <div class="pt-5 border-t border-[#02093a]/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-medium text-[#615d59] text-center sm:text-left">
+        <span>© 2026 Raíz &amp; Papel® · Marca Registrada. Todos los derechos reservados.</span>
         <span class="flex items-center gap-2">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#ffb110]"></span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1a5c3e]"></span>
           Guatemala · Envíos a todo el país
         </span>
       </div>
@@ -1212,6 +1261,9 @@
 
           <button onclick="goToCheckoutStep()" class="w-full bg-[#1a5c3e] hover:bg-[#144830] text-white text-[15px] font-medium py-3 rounded-[8px] btn-transition">
             Continuar al envío →
+          </button>
+          <button type="button" onclick="openWhatsAppConcierge(true)" class="w-full bg-[#25D366]/12 hover:bg-[#25D366]/20 text-[#137939] text-[13px] font-semibold py-2.5 rounded-[8px] border border-[#25D366]/30 btn-transition">
+            💬 Guardar cesta o preguntar por WhatsApp
           </button>
         </div>
       </div>
@@ -1346,6 +1398,15 @@
   </div>
 
   <!-- Hidden textarea for clipboard fallback -->
+  <!-- Floating WhatsApp Concierge Pill -->
+  <button onclick="openWhatsAppConcierge()" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-[13.5px] pl-3.5 pr-4 py-2.5 rounded-full shadow-lg border border-white/30 btn-transition" aria-label="Escribir por WhatsApp a Raíz y Papel">
+    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.41 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.45.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span class="hidden sm:inline">¿Dudas? Escríbenos</span>
+    <span class="sm:hidden">WhatsApp</span>
+  </button>
+
   <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
 
   <script>
@@ -2562,6 +2623,41 @@
       if (emailInput) emailInput.value = '';
       closePactModal();
       showToast(`¡Enviado a ${email || 'tu correo'} y copiado! Usa BIENVENIDA10.`);
+    }
+
+    // --- WHATSAPP CONCIERGE & REMARKETING CLUB ---
+    function openWhatsAppConcierge(fromCart = false) {
+      let msg = '';
+      if (cart.length > 0 && (fromCart || !document.getElementById('cart-drawer').classList.contains('hidden'))) {
+        const totals = getCartTotals();
+        const itemsList = cart.map(i => `• ${i.qty}x ${i.name}`).join('\n');
+        msg = `Hola Raíz & Papel 👋 Guardé estos productos en mi cesta y me gustaría recibir asesoría o completar mi pedido:\n${itemsList}\nTotal aprox: ${STORE_CONFIG.currencySymbol}${totals.total.toFixed(2)}`;
+      } else {
+        msg = `Hola Raíz & Papel 👋 Estoy viendo la tienda para mi peque (etapa ${currentAgeFilter} años) y me gustaría orientación para elegir el mejor kit o juguete.`;
+      }
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function submitWhatsAppClub(e) {
+      if (e) e.preventDefault();
+      const phoneInput = document.getElementById('wa-club-phone');
+      const ageSelect = document.getElementById('wa-club-age');
+      const phone = phoneInput ? phoneInput.value.trim() : '';
+      const age = ageSelect ? ageSelect.value : '3–5';
+      if (!phone) return;
+
+      try {
+        const leads = JSON.parse(localStorage.getItem('raizypapel_wa_leads') || '[]');
+        leads.push({ phone, age, date: new Date().toISOString() });
+        localStorage.setItem('raizypapel_wa_leads', JSON.stringify(leads));
+      } catch { /* silent */ }
+
+      const msg = `Hola Raíz & Papel 👋 Quiero unirme al Club por WhatsApp para recibir ideas semanales sin pantallas, avisos de kits y mi cupón BIENVENIDA10 (-10%).\n• Etapa de mi peque: ${age} años\n• Mi WhatsApp: ${phone}`;
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (phoneInput) phoneInput.value = '';
+      showToast('¡Listo! Abrimos WhatsApp para activar tu Club y cupón BIENVENIDA10.');
     }
 
     // --- CLIPBOARD & MODAL UTILITIES ---
